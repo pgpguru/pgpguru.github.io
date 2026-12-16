@@ -1,31 +1,30 @@
 # Hashim Malik — Professional portfolio
 
-**[Open portfolio website →](https://pgpguru.github.io/)** · [Frontline case study](https://pgpguru.github.io/frontline.html)
+**[Portfolio website →](https://pgpguru.github.io/)** · [Frontline Command Center](https://pgpguru.github.io/frontline.html) · [Enterprise DLP & cybersecurity](https://pgpguru.github.io/security.html)
 
-The links become usable after successful GitHub Pages deployment.
+Three-page static portfolio: a professional overview, a commercial business transformation case study, and enterprise security experience. No build step.
 
-A responsive static portfolio for enterprise data security, Technical Account Management and application engineering. The flagship case study is Frontline Drive; supporting project descriptions follow the candidate's resume.
+- `index.html` — overview and supporting projects
+- `frontline.html` — Frontline Command Center: business needs, implementation, learning and evidence
+- `security.html` — DLP, customer enablement, security consulting and synthetic detection example
+- `.nojekyll` — GitHub Pages configuration
 
-## Portfolio
+Professional history follows the candidate's resume and reported experience. Frontline features reflect previously reviewed source modules. Revenue generation is a goal, not a verified financial result. Client records and proprietary security information are excluded.
 
-- `index.html` — recruiter-friendly professional homepage
-- `frontline.html` — detailed Frontline engineering case study with architecture, workflows, stack, security and SEO/AEO
-- `.nojekyll` — disables Jekyll processing
+## Case study format references
 
-No build step or dependencies. Open `index.html` locally. Keep both HTML files together.
+- [University at Albany: cybersecurity portfolio guide](https://www.albany.edu/cehc/communications/build-cybersecurity-portfolio)
+- [Rachel F. Love: solution architecture case studies](https://rachellove.tech/projects/solution-architecture-case-studies)
+- [Emanuel Walker: cyber portfolio](https://github.com/Emanuel-Walker/cyber-portfolio)
 
-## Deploy with GitHub Pages
+Deploy from `main` / root using the existing GitHub Pages configuration.
 
-1. Check whether `pgpguru/pgpguru.github.io` already exists. Create that public repository only if it does not; otherwise inspect its existing contents before changing it.
-2. Upload the files in this directory at the root of the repository's main branch (not as a nested directory).
-3. In Settings → Pages, choose Deploy from a branch, `main`, `/ (root)`, and save.
-4. Once GitHub Pages reports success, verify the site at `https://pgpguru.github.io/` and test the Frontline case-study link.
-5. Separately place `GitHub_Profile_README.md` (renamed `README.md`) in the public repository `pgpguru/pgpguru` to display on the GitHub profile. Use the updated profile README with the portfolio link at the top after verifying publication. Review or merge any existing profile README rather than overwriting it blindly.
 
-If a user site already exists, use a separate repository such as `portfolio` instead; its usual project URL is `https://pgpguru.github.io/portfolio/`. Adjust the profile link accordingly.
+Frontline includes an interactive illustration of its multimodal AI and SerpApi-assisted preliminary estimating workflow. The demonstration uses no live customer data or paid API calls.
 
-## Evidence and disclosure
+## V5 motion layer
 
-Professional history and GTB accomplishments follow the candidate's revised resume and self-reported details. Frontline's case study uses reviewed Lovable source modules and conceptual diagrams; source presence does not establish individual integration rollout status. Older repository URLs are from the resume and were not independently verified accessible during preparation. No private analytics, personal telephone/address, customer records, credentials or proprietary code are included. Review business authorization before publication.
+Decorative ASCII interference field, floating SVG diagrams, animated signal traces and scan sweeps. The canvas is local and illustrative, not real telemetry. Motion can be disabled using the existing control or the operating system reduced-motion preference. Canvas animation pauses in background tabs.
 
-Design: original HTML/CSS/SVG, system fonts, dark/light appearance, restrained crimson accents and responsive layout inspired by Apple interface principles. No proprietary Apple assets.
+### Vehicle visualization
+Original procedural 3D wire geometry and depth-shaded ASCII projection inspired by the 992 Porsche 911 GT3 RS. Approximate proportions, not a manufacturer CAD model. Reference: https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html . No third-party models or cloned repository code bundled.
