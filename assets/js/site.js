@@ -115,3 +115,15 @@
     });
   });
 })();
+
+/* Chart tooltips: one per chart card, driven by hover and keyboard focus */
+document.querySelectorAll('.chartcard').forEach(function(card){
+  var tip=document.createElement('div'); tip.className='charttip'; tip.setAttribute('aria-hidden','true'); card.appendChild(tip);
+  function show(g){ var r=g.querySelector('path').getBoundingClientRect(), c=card.getBoundingClientRect();
+    tip.textContent=g.dataset.tip; tip.style.left=(r.left+r.width/2-c.left)+'px'; tip.style.top=(r.top-c.top)+'px'; tip.classList.add('on'); }
+  function hide(){ tip.classList.remove('on'); }
+  card.querySelectorAll('.bar').forEach(function(g){
+    g.addEventListener('mouseenter',function(){show(g)}); g.addEventListener('focus',function(){show(g)});
+    g.addEventListener('mouseleave',hide); g.addEventListener('blur',hide);
+  });
+});

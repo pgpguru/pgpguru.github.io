@@ -1,53 +1,123 @@
-# Hashim Malik — Professional portfolio
+# Hashim Malik: portfolio
 
-**[Portfolio website →](https://pgpguru.github.io/)** · [Frontline Command Center](https://pgpguru.github.io/frontline.html) · [Enterprise DLP & cybersecurity](https://pgpguru.github.io/security.html)
+**Live site: [pgpguru.github.io](https://pgpguru.github.io/)**
 
-Three-page static portfolio: a professional overview, a commercial business transformation case study, and enterprise security experience. No build step.
+This is my personal portfolio. I spent four years in enterprise data security and now build software for a Brooklyn collision shop. The site has three pages:
 
-- `index.html` — overview and supporting projects
-- `frontline.html` — Frontline Command Center: business needs, implementation, learning and evidence
-- `security.html` — DLP, customer enablement, security consulting and synthetic detection example
-- `.nojekyll` — GitHub Pages configuration
+| Page | What it covers |
+| --- | --- |
+| [`index.html`](https://pgpguru.github.io/) | Interactive homepage: a 3D paint-booth walkaround, selected work, career and contact |
+| [`frontline.html`](https://pgpguru.github.io/frontline.html) | Case study: Frontline Command Center, the AI-assisted estimating and intake platform |
+| [`security.html`](https://pgpguru.github.io/security.html) | Case study: enterprise DLP and cybersecurity work at GTB Technologies |
 
-Professional history follows the candidate's resume and reported experience. Frontline features reflect previously reviewed source modules. Revenue generation is a goal, not a verified financial result. Client records and proprietary security information are excluded.
+It's a static site with no framework. GitHub Pages serves the files as they are.
 
-## Case study format references
+---
 
-- [University at Albany: cybersecurity portfolio guide](https://www.albany.edu/cehc/communications/build-cybersecurity-portfolio)
-- [Rachel F. Love: solution architecture case studies](https://rachellove.tech/projects/solution-architecture-case-studies)
-- [Emanuel Walker: cyber portfolio](https://github.com/Emanuel-Walker/cyber-portfolio)
+## The homepage, piece by piece
 
-Deploy from `main` / root using the existing GitHub Pages configuration.
+The homepage is styled as a paint booth: the colors come from primer grey, the car's racing-yellow clearcoat, masking tape and redaction black.
 
+| Feature | How it works | Where |
+| --- | --- | --- |
+| **Loader** | Shows real download progress of the 3D model, written on a strip of masking tape | `showcase.js` → `fetchWithProgress` |
+| **3D intro** | The booth lights flicker on, the camera dollies in, and the name rises from behind the car. The car is drawn on a transparent canvas layered *above* the headline, so it covers the name | `showcase.js` → `intro()`; CSS stacking in `showcase.css` |
+| **Mouse inspection light** | A point light follows the pointer and rakes across the clearcoat. The camera also shifts slightly with the mouse | `showcase.js` → `frame()` |
+| **Scroll walkaround** | Scrolling moves the camera along a Catmull-Rom spline through four stations. It pauses at each one so the label can be read | `CAM_SCHEDULE`, `KEYS` in `showcase.js` |
+| **X-ray scanner** | At the data-security station a scanner sweeps nose to tail. Two clipping planes split the car into painted and X-ray halves, and the X-ray half uses a custom fresnel shader | `paintPlane` / `xrayPlane`, `XRAY_FRAG` |
+| **Live annotations** | A leader line connects each label to a point on the car, recalculated every frame | `ANCHORS` |
+| **Redaction reveal** | Black bars peel off key phrases as you scroll. They're CSS background bars, so they survive line wraps | `.redact` + ScrollTrigger |
+| **Panel rack** | A sticky section turns vertical scrolling into a horizontal gallery. Cards tilt and catch light under the cursor | `updateRack()`, `.panel` |
+| **Career line** | The timeline draws itself and each milestone lights up as you reach it | ScrollTrigger on `.tl` |
+| **Variable-font stretch** | The contact headline widens from 62% to 125% on Archivo's width axis as it scrolls in | ScrollTrigger on `.contact h2` |
+| **Custom cursor and magnetic buttons** | A lagging ring with context labels ("Read", "Code"). Buttons pull toward the pointer | `gsap.quickTo` |
+| **Texture** | An animated film-grain overlay | `.grain`, `assets/img/grain.png` |
 
-Frontline includes an interactive illustration of its multimodal AI and SerpApi-assisted preliminary estimating workflow. The demonstration uses no live customer data or paid API calls.
+### Fallbacks and accessibility
 
-## V5 motion layer
+- **Reduced motion:** the OS setting or the "Reduce motion" button turns off smooth scrolling, scrubbing and the walkaround. You get a still render of the car and the same content as a normal page.
+- **No WebGL, or the model fails to load (15 s timeout):** a pre-rendered poster image takes the canvas's place, and everything else still works.
+- **Touch devices:** the custom cursor is off. The cameras re-center the car above the text on phones.
+- There's a skip link, visible keyboard focus, and real headings and lists. Station text stays in the page for screen readers.
 
-Decorative ASCII interference field, floating SVG diagrams, animated signal traces and scan sweeps. The canvas is local and illustrative, not real telemetry. Motion can be disabled using the existing control or the operating system reduced-motion preference. Canvas animation pauses in background tabs.
+---
 
-### Vehicle visualization
-Original procedural 3D wire geometry and depth-shaded ASCII projection inspired by the 992 Porsche 911 GT3 RS. Approximate proportions, not a manufacturer CAD model. Reference: https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html . No third-party models or cloned repository code bundled.
+## Project structure
 
-## V10 repair-cycle visualization
+```
+├── index.html            Homepage (interactive showcase)
+├── frontline.html        Frontline Command Center case study
+├── security.html         Enterprise DLP case study
+├── favicon.ico
+├── .nojekyll             Tells GitHub Pages to serve files as-is
+├── assets/
+│   ├── css/
+│   │   ├── showcase.css  Homepage styles
+│   │   └── site.css      Case-study page styles (same color and type tokens)
+│   ├── js/
+│   │   ├── showcase.js   Homepage engine (3D scene, scroll, cursor)
+│   │   ├── site.js       Case-study pages: theme, motion toggle, menu, scrub demo
+│   │   └── repair-cycle.js  Frontline page: 3D repair-journey demo
+│   ├── models/gt3rs.glb  Draco-compressed car model (0.95 MB)
+│   ├── fonts/            Archivo variable font (width axis) + OFL license
+│   ├── img/              Poster fallback, social preview, grain texture, evidence/ screenshots
+│   └── vendor/           Local copies of three.js, GSAP, Lenis (with licenses)
+├── docs/
+│   ├── INSPIRATION.md    The reference sites studied for this design
+│   ├── EVIDENCE.md       What real project material is published and how it was cleaned
+│   └── QA.md             Latest test results and fixes
+└── scripts/
+    └── publish.sh        Preview, check and publish in one command
+```
 
-The optional GLB asset is listed CC0 by WillItBlender: https://willitblender.dev/assets/631920c3-eed7-415e-a7b6-c936a14dd682 . Download the GLB to `assets/gt3rs.glb`. This is a third-party exterior model, not Porsche CAD. Scene and damage deformation are illustrative. Three.js 0.170.0 is loaded from jsDelivr; an internet connection is required. Serve over HTTP, not file://. Verify the asset visually and review its license before publication. The animation is not a customer repair record. The old procedural visual is retained only as fallback. No paid APIs are called.
+Each piece exists once. All three pages share one copy of three.js and one model file.
 
-### V10 navigation and motion
-All three pages expose the same navigation, including an optional Visual demo link. The repair chapter buttons, native range input, optional page-scroll scrubbing, and motion setting remain usable without WebGL or the model. The renderer is initialized near the viewport; the original local schematic is a fallback. Both visualization paths share a six-stage timeline. The asset is not bundled, and the real GLB branch still needs validation on the target Mac.
+---
 
-Reference techniques (independent implementations, no third-party portfolio code copied): [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) (scrubbing), [Three.js](https://threejs.org/docs/) (3D and ASCII rendering concepts), [Bruno Simon](https://github.com/brunosimon/folio-2025) (interactive scene exploration). The local fallback uses Canvas, CSS and native JavaScript; it does not require those external libraries.
+## Run it locally
 
-### Preview and release
-Run the V10 updater with `--prepare` for a local HTTP preview, `--publish` for a reviewed normal Git push, or `--check` for remote version checks. Place a licensed model at `~/Downloads/gt3rs.glb` if automated download fails. Publishing without a GLB requires explicit approval; an existing model in the repository is retained.
+Browsers block ES modules and model files on `file://`, so the site needs a local server:
 
-## V10 editorial review
-Recruiter-first introduction, clearer contribution and training labels, categorical synthetic confidence indicators, optional repair exhibit after the core case study, and a public LinkedIn contact path. No new revenue or AI accuracy claims.
+```bash
+./scripts/publish.sh preview      # serves http://localhost:8000
+```
 
-## V14 editorial review
-Recruiter-first ordering, explicit contribution and evidence boundaries, escalation approach, and implementation decisions. Private evidence is intentionally excluded.
+## Publish
 
+```bash
+./scripts/publish.sh check                       # every file the pages reference exists?
+./scripts/publish.sh "Describe what changed"     # check, commit, push to main
+```
 
-V14: see QA.md for test scope and remaining limitations. The detailed GLB is not bundled; use a licensed model saved as ~/Downloads/gt3rs.glb.
+GitHub Pages redeploys from `main` within a minute or two of a push. This one script replaces the older publish scripts and their temporary `portfolio-publish.*` folders.
 
-V14: see QA.md for regression details.
+---
+
+## Performance notes
+
+- I shrank the car model from **9.9 MB to 0.95 MB** with [glTF-Transform](https://gltf-transform.dev/) (dedupe, weld, prune, 1024 px WebP textures, Draco geometry):
+  ```bash
+  npx @gltf-transform/cli optimize in.glb assets/models/gt3rs.glb --compress draco --texture-compress webp --texture-size 1024
+  ```
+- three.js is minified with esbuild and loaded through an import map. The font is a single 90 KB variable file.
+- The renderer caps pixel ratio at 1.75 and stops drawing once the booth scrolls out of view.
+
+## Libraries and credits
+
+| What | License |
+| --- | --- |
+| [three.js](https://threejs.org/) r187 | MIT, `assets/vendor/three/LICENSE` |
+| [GSAP](https://gsap.com/) 3.15 + ScrollTrigger | [GSAP standard no-charge license](https://gsap.com/standard-license) |
+| [Lenis](https://github.com/darkroomengineering/lenis) 1.3 | MIT, `assets/vendor/lenis/LICENSE` |
+| [Archivo](https://fonts.google.com/specimen/Archivo) variable font | SIL OFL 1.1, `assets/fonts/LICENSE-OFL.txt` |
+| [Porsche 911 GT3 RS (992) model](https://willitblender.dev/assets/631920c3-eed7-415e-a7b6-c936a14dd682) by WillItBlender | Listed CC0. Not Porsche CAD; not affiliated with Porsche |
+
+I designed and built the site with AI-assisted development (Claude), the same way I build Frontline. [docs/INSPIRATION.md](docs/INSPIRATION.md) lists the sites studied and what was taken from each as an idea. No third-party site code or assets were copied.
+
+## About the content
+
+- Professional history follows my resume and reported experience.
+- Frontline features reflect the reviewed source modules. Revenue generation is a goal, not a verified financial result.
+- Client records and proprietary security information are excluded. The estimating demo uses no live customer data and makes no paid API calls.
+- The 3D damage and repair animation is illustrative, not a customer repair record.
+- Real screenshots and search data on the Frontline page follow [docs/EVIDENCE.md](docs/EVIDENCE.md): test records and placeholder data only, with customer details removed before capture.

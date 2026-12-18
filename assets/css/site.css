@@ -1,31 +1,33 @@
 /* ==========================================================================
-   Hashim Malik — portfolio design system
-   Apple-style visual language: neutral surfaces, one accent, SF-like type,
-   generous spacing, restrained motion. Shared by index / frontline / security.
+   Hashim Malik — case-study pages (frontline.html, security.html)
+   Shares the homepage tokens: primer surfaces, racing-yellow accent,
+   Archivo variable type. The homepage itself uses showcase.css.
    ========================================================================== */
 
+@font-face{font-family:"Archivo";src:url("../fonts/archivo-wdth.woff2") format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+h1,h2{font-stretch:115%;letter-spacing:-.03em}
 :root{
   color-scheme:dark;
-  --bg:#000000;
-  --bg2:#000000;
-  --panel:#1c1c1e;
-  --panel2:#232326;
-  --panel-solid:#161618;
-  --line:rgba(255,255,255,.12);
-  --line-soft:rgba(255,255,255,.07);
-  --ink:#f5f5f7;
-  --muted:#98989d;
-  --muted2:#6e6e73;
-  --accent:#2997ff;
-  --accent-ink:#ffffff;
-  --ok:#30d158;
-  --warn:#ffd60a;
-  --bad:#ff453a;
-  --nav:rgba(0,0,0,.68);
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
-  --radius-lg:28px;
-  --radius-md:20px;
-  --radius-sm:12px;
+  --bg:#34373b;
+  --bg2:#2d3034;
+  --panel:#2b2e32;
+  --panel2:#25272a;
+  --panel-solid:#25272a;
+  --line:rgba(242,241,236,.13);
+  --line-soft:rgba(242,241,236,.07);
+  --ink:#f2f1ec;
+  --muted:#b0b4b8;
+  --muted2:#a4a9ae;
+  --accent:#f5d10f;
+  --accent-ink:#1d1f21;
+  --ok:#5fcf80;
+  --warn:#f5d10f;
+  --bad:#ff6a5c;
+  --nav:rgba(52,55,59,.78);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 12px 32px rgba(0,0,0,.3);
+  --radius-lg:14px;
+  --radius-md:10px;
+  --radius-sm:8px;
 }
 :root[data-theme=light]{
   color-scheme:light;
@@ -38,8 +40,8 @@
   --line-soft:rgba(0,0,0,.06);
   --ink:#1d1d1f;
   --muted:#6e6e73;
-  --muted2:#86868b;
-  --accent:#0071e3;
+  --muted2:#5f5f64;
+  --accent:#8c6f00;
   --accent-ink:#ffffff;
   --ok:#1f9d4a;
   --warn:#b25f00;
@@ -54,7 +56,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;
+  font:400 17px/1.55 "Archivo","Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
@@ -77,7 +79,7 @@ h4{font-size:15px;letter-spacing:-.005em;font-weight:600}
 .muted{color:var(--muted)}
 .muted2{color:var(--muted2);font-size:14px}
 p.body{font-size:17px;line-height:1.6;color:var(--muted);max-width:640px}
-.eyebrow{font:600 13px/1.4 -apple-system,sans-serif;letter-spacing:.01em;color:var(--accent);text-transform:none}
+.eyebrow{font:600 13px/1.4 "Archivo",sans-serif;letter-spacing:.01em;color:var(--accent);text-transform:none}
 .kicker{font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
 
 /* ---------- skip link ---------- */
@@ -248,7 +250,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border:
 .real-car-ready .repair-mirror{display:block}
 .real-car-ready #rs-model,.real-car-ready #rs-inspection,.real-car-ready #rs-toggle,.real-car-ready #rs-turn,.real-car-ready .old-car-caption{display:none!important}
 .repair-overlay{position:absolute;inset:0;pointer-events:none;z-index:5}
-.repair-overlay rect{fill:rgba(41,151,255,.08);stroke:var(--accent);stroke-width:1.3;stroke-dasharray:5 3}
+.repair-overlay rect{fill:rgba(245,209,15,.1);stroke:var(--accent);stroke-width:1.3;stroke-dasharray:5 3}
 .repair-overlay text{fill:var(--accent);font:11px ui-monospace,monospace}
 .repair-scroll{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .repair-scroll input{accent-color:var(--accent)}
@@ -293,3 +295,54 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border:
 @media(max-width:420px){
   .wrap{padding:0 18px}
 }
+
+/* ---------- Evidence gallery (frontline.html) ---------- */
+.evh{margin:44px 0 6px;font-size:22px;letter-spacing:-.01em}
+.evp{max-width:64ch;margin:0 0 18px}
+.phones{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.phones:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.phone{flex:0 0 clamp(180px,22vw,230px);margin:0;scroll-snap-align:start}
+.phone img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:#fff}
+.phone figcaption,.shot figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:10px}
+.phone figcaption b,.shot figcaption b,.chartcard figcaption b{display:block;color:var(--ink);font-weight:650}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shot{margin:0}
+.shot img{width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--line)}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
+.charts{margin-top:4px}
+.chartcard{margin:0;padding:20px 20px 12px;position:relative}
+.chartcard figcaption{font-size:14px;color:var(--muted);margin-bottom:8px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .tick{fill:var(--muted2);font:12px "Archivo",sans-serif}
+.chart .val{fill:var(--ink);font:600 12px "Archivo",sans-serif}
+.chart .bar path{fill:var(--accent);transition:opacity .15s}
+.chart .bar .hit{fill:transparent}
+.chart:hover .bar path,.chart:focus-within .bar path{opacity:.45}
+.chart .bar:hover path,.chart .bar:focus path{opacity:1}
+.chart .bar:focus{outline:none}
+.chart .bar:focus-visible .hit{stroke:var(--accent);stroke-width:1.5}
+.charttip{position:absolute;pointer-events:none;background:var(--panel-solid);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;box-shadow:var(--shadow);transform:translate(-50%,-115%);opacity:0;transition:opacity .12s;z-index:5}
+.charttip.on{opacity:1}
+.datatable{margin-top:14px}
+.datatable summary{cursor:pointer;color:var(--muted);font-size:14px}
+.datatable table{margin-top:10px;font-variant-numeric:tabular-nums}
+
+/* ---------- Frontline hero: real product screens ---------- */
+.hero-product{position:relative;margin:0;padding:0 0 0 0;align-self:center}
+.hero-product .hp-desk{display:block;width:88%;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-product .hp-desk img{display:block;width:100%;height:auto}
+.hero-product .hp-phone{position:absolute;right:0;bottom:44px;width:30%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.hero-product figcaption{margin-top:14px;font-size:13px;color:var(--muted2);max-width:44ch}
+@media (max-width:860px){.hero-product{margin-top:28px}.hero-product .hp-phone{bottom:52px}}
+
+/* ---------- Security hero: DLP lifecycle ---------- */
+.dlp-tiers{margin:0;align-self:center}
+.dlp-tiers ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.dlp-tiers li{position:relative;counter-increment:t;padding:16px 18px 16px 58px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--panel)}
+.dlp-tiers li+li{margin-top:22px}
+.dlp-tiers li+li::before{content:"";position:absolute;left:31px;top:-23px;height:22px;border-left:2px solid var(--accent)}
+.dlp-tiers li::after{content:counter(t);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dlp-tiers b{display:block;font-size:18px;margin-bottom:2px}
+.dlp-tiers span{color:var(--muted);font-size:15px;line-height:1.45}
+.dlp-tiers figcaption{margin-top:14px;font-size:13px;color:var(--muted2)}

@@ -1,195 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="Enterprise DLP, cybersecurity and commercial application engineering" name="description"/>
-<title>Hashim Malik | Data security &amp; engineering</title>
-<link rel="stylesheet" href="assets/styles.css"/>
-<link rel="icon" href="favicon.ico" sizes="any"/>
-<meta content="v16-2026-12-16" name="portfolio-version"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hashim Malik — Data security &amp; engineering</title>
+<meta name="description" content="Hashim Malik: enterprise data security, customer engineering, and the software behind a Brooklyn collision shop.">
+<meta name="theme-color" content="#34373b">
+<meta property="og:title" content="Hashim Malik — Data security &amp; engineering">
+<meta property="og:description" content="Four years in enterprise DLP. Now building software for a Brooklyn collision shop.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://pgpguru.github.io/assets/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preload" href="assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/models/gt3rs.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="assets/css/showcase.css">
+<script>
+  // Decide the motion mode before first paint so nothing flashes.
+  (function () {
+    var saved = null; try { saved = localStorage.getItem('hm-motion'); } catch (e) {}
+    var reduce = saved ? saved === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) document.documentElement.classList.add('reduce');
+  })();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "./assets/vendor/three/three.module.js",
+  "three/addons/": "./assets/vendor/three/addons/"
+} }
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav aria-label="Main navigation" class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="mark">HM</span> Hashim Malik</a>
-    <div class="navlinks">
-      <a href="frontline.html">Frontline</a>
-      <a href="security.html">Security &amp; DLP</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="https://github.com/pgpguru">GitHub ↗</a>
-    </div>
-    <div class="navtools">
-      <button class="iconbtn" aria-label="Switch to light appearance" data-theme-toggle type="button">◐</button>
-      <button class="iconbtn" aria-pressed="false" data-motion-toggle type="button" title="Toggle motion" style="width:auto;border-radius:980px;padding:0 10px;font-size:12px">Motion on</button>
-      <button class="iconbtn navburger" aria-label="Open menu" data-nav-open type="button">☰</button>
-    </div>
-  </div>
-</nav>
+<div class="loader" aria-hidden="true"><div class="loader-tape">Mixing paint <b data-load>0</b>%</div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"><span>Open</span></div><div class="cursor-dot"></div></div>
 
-<div class="sheet" data-nav-sheet>
-  <div class="sheet-top">
-    <span class="brand"><span class="mark">HM</span> Hashim Malik</span>
-    <button class="iconbtn" aria-label="Close menu" data-nav-close type="button">✕</button>
-  </div>
-  <a href="index.html">Home</a>
-  <a href="frontline.html">Frontline</a>
-  <a href="security.html">Security &amp; DLP</a>
-  <a href="index.html#projects">Projects</a>
-  <a href="https://github.com/pgpguru">GitHub ↗</a>
-  <div class="sheet-tools">
-    <button class="iconbtn" aria-label="Switch appearance" data-theme-toggle type="button">◐</button>
-    <button class="iconbtn" aria-pressed="false" data-motion-toggle type="button" style="width:auto;border-radius:980px;padding:0 10px;font-size:12px">Motion on</button>
-  </div>
-</div>
-
-<main class="wrap" id="main">
-
-  <header class="hero">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow">Enterprise security / Business engineering</span>
-        <h1>Hashim Malik.</h1>
-        <p class="lead">Technical Account Manager · Enterprise data security · Application engineering</p>
-        <p class="body">From May 2021 to November 2025, I supported enterprise data loss prevention (DLP) customers at GTB Technologies, troubleshooting deployments, contributing to international detection packages and creating technical guidance. In 2026, I applied that customer engineering background to a commercial collision‑repair application, from search discovery to AI‑assisted estimating workflows.</p>
-        <div class="buttons">
-          <a class="button primary" href="security.html">Enterprise DLP experience</a>
-          <a class="button" href="frontline.html">Frontline case study</a>
-          <a class="button ghost" href="https://www.linkedin.com/in/hashim-m-9590031aa/">LinkedIn ↗</a>
-        </div>
-      </div>
-      <div class="scene reveal-init">
-        <div class="scene-inner float">
-          <svg viewBox="0 0 220 160" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="62" cy="80" r="40" />
-            <path d="M62 60 L62 80 L76 92" />
-            <path d="M48 62 l-4 -10 M76 62 l4 -10 M44 96 l-8 6 M80 96 l8 6" opacity=".5"/>
-            <circle cx="158" cy="80" r="40" />
-            <circle cx="158" cy="80" r="11"/>
-            <path d="M158 40v12M158 108v12M198 80h-12M130 80h-12M186 52l-8.5 8.5M130 100l-8.5 8.5M186 108l-8.5-8.5M130 60l-8.5-8.5"/>
-            <path d="M102 80h16" stroke-dasharray="3 6"/>
-          </svg>
-        </div>
-        <span class="scene-label">SECURITY · ENGINEERING</span>
-      </div>
-    </div>
-  </header>
-
-  <nav aria-label="Page chapters" class="chapter-nav">
-    <a href="#chapter-1">Selected work</a>
-    <a href="#working-with-me">Approach</a>
-    <a href="#projects">Training &amp; education</a>
-    <a href="#chapter-3">Timeline</a>
-    <a href="#contact">Contact</a>
+<header class="bar">
+  <a class="bar-mark keep" href="index.html">HM<span class="visually-hidden"> Hashim Malik, home</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="frontline.html">Frontline</a>
+    <a href="security.html">Security</a>
+    <a class="keep" href="#contact">Contact</a>
   </nav>
+  <button type="button" data-motion aria-pressed="false">Reduce motion</button>
+</header>
 
-  <div class="metrics reveal-init">
-    <div class="metric"><strong>4+ yrs</strong><span>Enterprise TAM experience</span></div>
-    <div class="metric"><strong>150+</strong><span>Countries covered by my DLP pattern work</span></div>
-    <div class="metric"><strong>12</strong><span>Locales in Frontline testing scope</span></div>
+<main id="main">
+  <!-- The booth: hero + scroll-driven walkaround around the car -->
+  <section class="booth" aria-label="Introduction">
+    <div class="booth-stage">
+      <div class="booth-strips" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+
+      <h1 class="hero-name"><span class="line"><span>Hashim</span></span><span class="line"><span>Malik</span></span></h1>
+
+      <div class="poster"><img src="assets/img/booth-poster.webp" alt="A racing-yellow 911 GT3 RS under paint-booth lights" width="1600" height="900"></div>
+
+      <div class="annot" aria-hidden="true">
+        <svg><line x1="0" y1="0" x2="0" y2="0"/><circle class="halo" r="11" cx="-50" cy="-50"/><circle class="pin" r="4" cx="-50" cy="-50"/></svg>
+      </div>
+
+      <div class="hero-foot">
+        <p class="hero-role"><strong>Data security and customer engineering.</strong> Four years in enterprise DLP, now building software for a Brooklyn collision shop.</p>
+        <div class="hero-hint" aria-hidden="true"><span class="wheel"></span>Scroll to walk around the car</div>
+      </div>
+
+      <article class="station is-left" data-station="0">
+        <span class="tape">Station 1 of 4</span>
+        <h2>Customer engineering</h2>
+        <p>From May 2021 to November 2025 I was a Technical Account Manager at GTB Technologies: troubleshooting deployments, working through DLP policies with customers, and writing technical guidance and knowledge-base articles.</p>
+        <span class="figure"><b data-count="4" data-suffix="+ yrs">4+ yrs</b><small>Enterprise TAM experience</small></span>
+      </article>
+
+      <article class="station is-right" data-station="1">
+        <span class="tape">Station 2 of 4</span>
+        <h2>Data security</h2>
+        <p>I contributed to international detection packages, the patterns that decide what sensitive data is allowed to leave a network. Earlier security consulting covered vulnerability assessment and Linux automation.</p>
+        <span class="figure"><b data-count="150" data-suffix="+">150+</b><small>Countries covered by my DLP pattern work</small></span>
+      </article>
+
+      <article class="station is-left is-low" data-station="2">
+        <span class="tape">Station 3 of 4</span>
+        <h2>Frontline Command Center</h2>
+        <p>For a Brooklyn repair shop, I connected AI‑assisted visual damage analysis and SerpApi parts research to preliminary estimating workflows.</p>
+        <span class="figure"><b data-count="12" data-suffix="">12</b><small>Locales in Frontline testing scope</small></span>
+      </article>
+
+      <article class="station is-right" data-station="3">
+        <span class="tape">Station 4 of 4</span>
+        <h2>Builder</h2>
+        <p>Search visibility, estimate requests, a claims intake workflow, and this site: Three.js, GSAP and plain HTML and CSS, built with AI-assisted development.</p>
+      </article>
+
+      <div class="scan-caption" aria-hidden="true">Scanning <span data-scan>0</span>%</div>
+
+      <div class="walk" aria-hidden="true"><span data-walk>1 / 4</span><span class="walk-track"><i></i></span></div>
+    </div>
+  </section>
+
+  <!-- Shown instead of the walkaround when motion is reduced -->
+  <section class="walk-static" aria-label="Highlights">
+    <div><span class="tape">Customer engineering</span><h2>4+ years as an enterprise TAM</h2><p>GTB Technologies, May 2021 to November 2025: deployments, DLP policy troubleshooting and technical guidance.</p></div>
+    <div><span class="tape">Data security</span><h2>150+ countries</h2><p>Covered by my contributions to international DLP detection packages.</p></div>
+    <div><span class="tape">Frontline Command Center</span><h2>12 locales in testing</h2><p>AI‑assisted damage analysis and parts research feeding preliminary estimates.</p></div>
+    <div><span class="tape">Builder</span><h2>This site</h2><p>Three.js, GSAP and plain HTML and CSS, built with AI-assisted development.</p></div>
+  </section>
+
+  <div class="sheet">
+    <!-- Statement: redaction bars peel away on scroll -->
+    <section class="statement" aria-label="About">
+      <div class="wrap">
+        <aside><span class="tape">In short</span><br>Why a security engineer is building software for a collision shop.</aside>
+        <p class="big">I spent four years helping enterprises <span class="redact">keep sensitive data inside the building</span>. Now I build software for <span class="redact">a Brooklyn collision shop</span>. <span class="soft">Different industries, same job:</span> <span class="redact">find what matters</span>, <span class="redact">protect it</span>, and <span class="redact">explain it plainly</span>.</p>
+      </div>
+    </section>
+
+    <!-- Panel rack: horizontal gallery of work -->
+    <section class="rack" id="work" aria-label="Selected work">
+      <div class="rack-stage">
+        <div class="rack-head">
+          <h2>Selected work</h2>
+          <p>Two case studies from paid work, then the training projects and education behind them.</p>
+        </div>
+        <div class="rack-track">
+          <a class="panel is-feature is-yellow" href="frontline.html" data-cursor="Read">
+            <span class="tape">Case study, 2026</span>
+            <h3>Frontline Command Center</h3>
+            <p>AI‑assisted damage analysis, parts research, search visibility, estimate requests and a claims workflow for a Brooklyn repair shop.</p>
+            <span class="go">Read the case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="shine"></span>
+          </a>
+          <a class="panel is-feature is-booth" href="security.html" data-cursor="Read">
+            <span class="tape">Case study, 2021–2025</span>
+            <h3>Enterprise DLP and cybersecurity</h3>
+            <p>Customer DLP policies, international detection packages and technical documentation at GTB, plus earlier vulnerability assessment and Linux automation.</p>
+            <span class="go">Read the case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="shine"></span>
+          </a>
+          <a class="panel" href="https://github.com/CodingNav/Codevana" data-cursor="Code">
+            <span class="tape">Training project</span>
+            <h3>Codevana</h3>
+            <p>Collaborative full‑stack project using MVC, authentication, REST APIs and MySQL.</p>
+            <span class="go">View the repository <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="shine"></span>
+          </a>
+          <a class="panel" href="https://github.com/pgpguru/scripts" data-cursor="Code">
+            <span class="tape">Training project</span>
+            <h3>ELK and Linux automation</h3>
+            <p>Azure, Docker and Ansible deployment training; Bash administration and log aggregation exercises.</p>
+            <span class="go">View the repository <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+            <span class="shine"></span>
+          </a>
+          <div class="panel">
+            <span class="tape">Training exercise</span>
+            <h3>Offensive security lab</h3>
+            <p>An authorized three‑day exercise: vulnerability assessment, reporting and remediation guidance. Not a production engagement.</p>
+            <span class="shine"></span>
+          </div>
+          <div class="panel">
+            <span class="tape">Education</span>
+            <h3>Still learning</h3>
+            <p>Computer Science at CUNY City Tech. Columbia Engineering boot camp certificates in cybersecurity (2020) and full‑stack web development (2021).</p>
+            <span class="shine"></span>
+          </div>
+        </div>
+        <div class="rack-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <h2 id="approach-title">How I work with customers</h2>
+        <div class="principles">
+          <article><h3>Understand the impact</h3><p>Clarify the customer's goal, constraints and affected workflow before proposing a change.</p></article>
+          <article><h3>Translate between teams</h3><p>Use technical evidence and clear explanations to connect customer requirements with engineering and support.</p></article>
+          <article><h3>Validate the solution</h3><p>Reproduce issues in authorized environments, define acceptance criteria and verify the result before closing an escalation.</p></article>
+          <article><h3>Enable long‑term adoption</h3><p>Document what changed, explain limitations and leave the customer with repeatable guidance.</p></article>
+        </div>
+        <p class="fine">These are working principles, not measured customer‑satisfaction outcomes.</p>
+      </div>
+    </section>
+
+    <!-- Career -->
+    <section class="career" aria-labelledby="career-title">
+      <div class="wrap">
+        <div class="career-sticky">
+          <h2 id="career-title">Career</h2>
+          <p>From fixing office networks to enterprise data security to shipping software for a small business.</p>
+        </div>
+        <ol class="tl">
+          <li><time>2019–2020</time><h3>IT support</h3><p>Windows infrastructure, Active Directory, VPN and office systems.</p></li>
+          <li><time>2020–2021</time><h3>Security consulting and development training</h3><p>Vulnerability assessments, Linux auditing, Kubernetes and full‑stack development.</p></li>
+          <li><time>2021–2025</time><h3>Enterprise Technical Account Manager</h3><p>DLP deployment support, policy troubleshooting, compliance detection and knowledge transfer.</p></li>
+          <li><time>2026–present</time><h3>Commercial application engineering</h3><p>Frontline's customer intake, search visibility and business workflows, built with AI‑assisted development.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Let's talk.</h2>
+        <p>I'm interested in Technical Account Management, enterprise data security and practical AI‑assisted automation.</p>
+        <div class="cta-row">
+          <a class="magnet" href="https://www.linkedin.com/in/hashim-m-9590031aa/" data-cursor="Say hi"><span>Connect on LinkedIn</span></a>
+          <a class="magnet is-ghost" href="https://github.com/pgpguru" data-cursor="Code"><span>Explore GitHub</span></a>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>Hashim Malik</span>
+        <a href="frontline.html">Frontline case study</a>
+        <a href="security.html">Security case study</a>
+        <a href="https://github.com/pgpguru/pgpguru.github.io">Source on GitHub</a>
+        <span class="clock">Brooklyn <span data-clock>--:--</span></span>
+      </footer>
+    </section>
   </div>
-
-  <section id="chapter-1">
-    <div class="sectionhead"><div><span class="kicker">01 / Selected professional work</span><h2>Selected professional work</h2></div></div>
-    <div class="grid2">
-      <article class="panel reveal-init">
-        <div class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8-7 10-3.8-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <span class="num">PROFESSIONAL EXPERIENCE · 2021–2025</span>
-        <h3>Enterprise DLP &amp; cybersecurity</h3>
-        <p class="muted">At GTB, I helped customers work with DLP policies, contributed to international detection packages and wrote technical documentation. My earlier security consulting work included vulnerability assessment and Linux automation.</p>
-        <div class="buttons"><a class="button primary" href="security.html">Read the security case studies</a></div>
-      </article>
-      <article class="panel reveal-init">
-        <div class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 13l2.5 2.5L16 10"/></svg></div>
-        <span class="num">COMMERCIAL APPLICATION · 2026</span>
-        <h3>Frontline Command Center</h3>
-        <p class="muted">I connected AI‑assisted visual damage analysis and SerpApi parts research to preliminary estimating workflows for a Brooklyn repair shop, working on search visibility, estimate requests and a claims workflow as the project developed.</p>
-        <div class="buttons"><a class="button" href="frontline.html">Read the business case study</a></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="working-with-me">
-    <div class="sectionhead"><div><span class="kicker">Professional evidence</span><h2>How I approach customer engineering</h2></div></div>
-    <div class="grid4">
-      <article class="panel reveal-init">
-        <div class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg></div>
-        <h3>Understand the impact</h3>
-        <p class="muted">Clarify the customer's goal, constraints and affected workflow before proposing a change.</p>
-      </article>
-      <article class="panel reveal-init">
-        <div class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M4 12h16M12 17h8"/></svg></div>
-        <h3>Translate between teams</h3>
-        <p class="muted">Use technical evidence and clear explanations to connect customer requirements with engineering and support.</p>
-      </article>
-      <article class="panel reveal-init">
-        <div class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
-        <h3>Validate the solution</h3>
-        <p class="muted">Reproduce issues in authorized environments, define acceptance criteria and verify the result before closing an escalation.</p>
-      </article>
-      <article class="panel reveal-init">
-        <div class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/></svg></div>
-        <h3>Enable long‑term adoption</h3>
-        <p class="muted">Document what changed, explain limitations and leave the customer with repeatable guidance.</p>
-      </article>
-    </div>
-    <p class="muted2" style="margin-top:18px">My approach to customer‑facing engineering — these are working principles, not measured customer‑satisfaction outcomes.</p>
-  </section>
-
-  <section id="projects">
-    <div class="sectionhead"><div><span class="kicker">02 / Supporting work</span><h2>Training projects and education</h2></div></div>
-    <div class="grid2">
-      <article class="panel reveal-init">
-        <h3>Codevana</h3>
-        <p class="muted">Collaborative full‑stack training project using MVC, authentication, REST APIs and MySQL. <a class="inline" href="https://github.com/CodingNav/Codevana">Repository ↗</a></p>
-      </article>
-      <article class="panel reveal-init">
-        <h3>ELK and Linux automation</h3>
-        <p class="muted">Azure, Docker and Ansible deployment training; Bash administration and log aggregation exercises. <a class="inline" href="https://github.com/pgpguru/scripts">Repository ↗</a></p>
-      </article>
-      <article class="panel reveal-init">
-        <h3>Offensive security lab</h3>
-        <p class="muted">Authorized three‑day training exercise: vulnerability assessment, reporting and remediation guidance. Not a production engagement.</p>
-      </article>
-      <article class="panel reveal-init">
-        <h3>Continued learning</h3>
-        <p class="muted">Computer Science at CUNY City Tech; Columbia Engineering boot camp certificates in cybersecurity (2020) and full‑stack web development (2021).</p>
-      </article>
-    </div>
-    <p class="note">Training projects are separate from my commercial and enterprise work.</p>
-  </section>
-
-  <section id="chapter-3">
-    <div class="sectionhead"><div><span class="kicker">03 / Career journey</span><h2>Career timeline</h2></div></div>
-    <div class="timeline">
-      <article class="step reveal-init"><span class="kicker">2019–2020</span><h3>IT support</h3><p>Windows infrastructure, Active Directory, VPN and office systems.</p></article>
-      <article class="step reveal-init"><span class="kicker">2020–2021</span><h3>Security consulting and development training</h3><p>Vulnerability assessments, Linux auditing, Kubernetes and full‑stack development.</p></article>
-      <article class="step reveal-init"><span class="kicker">2021–2025</span><h3>Enterprise Technical Account Manager</h3><p>DLP deployment support, policy troubleshooting, compliance detection and knowledge transfer.</p></article>
-      <article class="step reveal-init"><span class="kicker">2026–present</span><h3>Commercial application engineering</h3><p>Working on Frontline's customer intake, search visibility and business workflows with AI‑assisted development.</p></article>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="sectionhead"><div><span class="kicker">Contact</span><h2>Connect with me</h2></div></div>
-    <p class="body">I'm interested in Technical Account Management, enterprise data security and practical AI‑assisted automation.</p>
-    <div class="buttons">
-      <a class="button primary" href="https://www.linkedin.com/in/hashim-m-9590031aa/">Connect on LinkedIn</a>
-      <a class="button" href="https://github.com/pgpguru">Explore GitHub</a>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <span>Hashim Malik</span>
-    <span>Professional portfolio</span>
-    <a href="https://www.linkedin.com/in/hashim-m-9590031aa/">LinkedIn</a>
-    <a href="https://github.com/pgpguru">GitHub</a>
-    <span class="spacer"></span>
-    <a href="#main">Back to top ↑</a>
-  </footer>
-
 </main>
-<script src="assets/site.js"></script>
+
+<script defer src="assets/vendor/lenis/lenis.min.js"></script>
+<script defer src="assets/vendor/gsap/gsap.min.js"></script>
+<script defer src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module" src="assets/js/showcase.js"></script>
 </body>
 </html>
