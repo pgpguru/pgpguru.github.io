@@ -16,26 +16,26 @@ It's a static site with no framework. GitHub Pages serves the files as they are.
 
 ## The homepage, piece by piece
 
-The homepage is styled as a paint booth: the colors come from primer grey, the car's racing-yellow clearcoat, masking tape and redaction black.
+The homepage looks like a paint booth. Its colors come from primer grey, the racing-yellow clearcoat of the car, masking tape and redaction black.
 
 | Feature | How it works | Where |
 | --- | --- | --- |
 | **Loader** | Shows real download progress of the 3D model, written on a strip of masking tape | `showcase.js` → `fetchWithProgress` |
-| **3D intro** | The booth lights flicker on, the camera dollies in, and the name rises from behind the car. The car is drawn on a transparent canvas layered *above* the headline, so it covers the name | `showcase.js` → `intro()`; CSS stacking in `showcase.css` |
+| **3D intro** | The booth lights flicker on, the camera dollies in, and the name rises from behind the car. A transparent canvas above the headline shows the car, so the car covers the name | `showcase.js` → `intro()`; CSS stacking in `showcase.css` |
 | **Mouse inspection light** | A point light follows the pointer and rakes across the clearcoat. The camera also shifts slightly with the mouse | `showcase.js` → `frame()` |
 | **Scroll walkaround** | Scrolling moves the camera along a Catmull-Rom spline through four stations. It pauses at each one so the label can be read | `CAM_SCHEDULE`, `KEYS` in `showcase.js` |
 | **X-ray scanner** | At the data-security station a scanner sweeps nose to tail. Two clipping planes split the car into painted and X-ray halves, and the X-ray half uses a custom fresnel shader | `paintPlane` / `xrayPlane`, `XRAY_FRAG` |
 | **Live annotations** | A leader line connects each label to a point on the car, recalculated every frame | `ANCHORS` |
 | **Redaction reveal** | Black bars peel off key phrases as you scroll. They're CSS background bars, so they survive line wraps | `.redact` + ScrollTrigger |
-| **Panel rack** | A sticky section turns vertical scrolling into a horizontal gallery. Cards tilt and catch light under the cursor | `updateRack()`, `.panel` |
+| **Panel rack** | A sticky section changes vertical scroll into horizontal movement. Cards tilt and show a highlight under the cursor | `updateRack()`, `.panel` |
 | **Career line** | The timeline draws itself and each milestone lights up as you reach it | ScrollTrigger on `.tl` |
 | **Variable-font stretch** | The contact headline widens from 62% to 125% on Archivo's width axis as it scrolls in | ScrollTrigger on `.contact h2` |
-| **Custom cursor and magnetic buttons** | A lagging ring with context labels ("Read", "Code"). Buttons pull toward the pointer | `gsap.quickTo` |
+| **Custom cursor and magnetic buttons** | A ring follows the pointer and shows labels ("Read", "Code"). Buttons move toward the pointer | `gsap.quickTo` |
 | **Texture** | An animated film-grain overlay | `.grain`, `assets/img/grain.png` |
 
 ### Fallbacks and accessibility
 
-- **Reduced motion:** the OS setting or the "Reduce motion" button turns off smooth scrolling, scrubbing and the walkaround. You get a still render of the car and the same content as a normal page.
+- **Reduced motion:** the OS setting or the "Reduce motion" button stops smooth scroll, scroll animation and the walkaround. The page then shows a still image of the car and all the same content.
 - **No WebGL, or the model fails to load (15 s timeout):** a pre-rendered poster image takes the canvas's place, and everything else still works.
 - **Touch devices:** the custom cursor is off. The cameras re-center the car above the text on phones.
 - There's a skip link, visible keyboard focus, and real headings and lists. Station text stays in the page for screen readers.
@@ -99,8 +99,8 @@ GitHub Pages redeploys from `main` within a minute or two of a push. This one sc
   ```bash
   npx @gltf-transform/cli optimize in.glb assets/models/gt3rs.glb --compress draco --texture-compress webp --texture-size 1024
   ```
-- three.js is minified with esbuild and loaded through an import map. The font is a single 90 KB variable file.
-- The renderer caps pixel ratio at 1.75 and stops drawing once the booth scrolls out of view.
+- esbuild makes three.js smaller, and an import map loads it. The font is a single 90 KB variable file.
+- The renderer limits the pixel ratio to 1.75. It stops after the booth leaves the screen.
 
 ## Libraries and credits
 
@@ -112,12 +112,12 @@ GitHub Pages redeploys from `main` within a minute or two of a push. This one sc
 | [Archivo](https://fonts.google.com/specimen/Archivo) variable font | SIL OFL 1.1, `assets/fonts/LICENSE-OFL.txt` |
 | [Porsche 911 GT3 RS (992) model](https://willitblender.dev/assets/631920c3-eed7-415e-a7b6-c936a14dd682) by WillItBlender | Listed CC0. Not Porsche CAD; not affiliated with Porsche |
 
-I designed and built the site with AI-assisted development (Claude), the same way I build Frontline. [docs/INSPIRATION.md](docs/INSPIRATION.md) lists the sites studied and what was taken from each as an idea. No third-party site code or assets were copied.
+I designed and built the site with AI-assisted development (Claude), the same way I build Frontline. [docs/INSPIRATION.md](docs/INSPIRATION.md) lists the sites studied and what was taken from each as an idea. I copied no code or assets from other sites.
 
 ## About the content
 
 - Professional history follows my resume and reported experience.
 - Frontline features reflect the reviewed source modules. Revenue generation is a goal, not a verified financial result.
-- Client records and proprietary security information are excluded. The estimating demo uses no live customer data and makes no paid API calls.
+- The site contains no client records and no proprietary security information. The estimating demo uses no live customer data and makes no paid API calls.
 - The 3D damage and repair animation is illustrative, not a customer repair record.
 - Real screenshots and search data on the Frontline page follow [docs/EVIDENCE.md](docs/EVIDENCE.md): test records and placeholder data only, with customer details removed before capture.
