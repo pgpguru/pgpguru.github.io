@@ -327,3 +327,22 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border:
 .datatable{margin-top:14px}
 .datatable summary{cursor:pointer;color:var(--muted);font-size:14px}
 .datatable table{margin-top:10px;font-variant-numeric:tabular-nums}
+
+/* ---------- Frontline hero: real product screens ---------- */
+.hero-product{position:relative;margin:0;padding:0 0 0 0;align-self:center}
+.hero-product .hp-desk{display:block;width:88%;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-product .hp-desk img{display:block;width:100%;height:auto}
+.hero-product .hp-phone{position:absolute;right:0;bottom:44px;width:30%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.hero-product figcaption{margin-top:14px;font-size:13px;color:var(--muted2);max-width:44ch}
+@media (max-width:860px){.hero-product{margin-top:28px}.hero-product .hp-phone{bottom:52px}}
+
+/* ---------- Security hero: DLP lifecycle ---------- */
+.dlp-tiers{margin:0;align-self:center}
+.dlp-tiers ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.dlp-tiers li{position:relative;counter-increment:t;padding:16px 18px 16px 58px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--panel)}
+.dlp-tiers li+li{margin-top:22px}
+.dlp-tiers li+li::before{content:"";position:absolute;left:31px;top:-23px;height:22px;border-left:2px solid var(--accent)}
+.dlp-tiers li::after{content:counter(t);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dlp-tiers b{display:block;font-size:18px;margin-bottom:2px}
+.dlp-tiers span{color:var(--muted);font-size:15px;line-height:1.45}
+.dlp-tiers figcaption{margin-top:14px;font-size:13px;color:var(--muted2)}

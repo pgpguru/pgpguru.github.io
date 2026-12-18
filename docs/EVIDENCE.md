@@ -9,7 +9,8 @@ The Frontline case study ([frontline.html#evidence-gallery](https://pgpguru.gith
 | Estimate request screens (5) | Screenshots of my estimate-form prototype, October 2026 | Placeholder data only: the name "Sam", a fictional 555 phone number, dummy photo tiles |
 | Command Center screens (3) | A page saved from the staff app on October 28, 2026, showing a **test** claim | Cleaned on my own computer before capture: every customer row removed (only 4 synthetic test rows kept), all emails replaced with `test@example.com`, all phone numbers with 555 numbers, damage photos replaced with blank tiles, scripts and tracking removed. Rendered offline with network requests blocked |
 | Search visibility charts | Google Search Console exports for flautony.com, July 13 – November 8, 2026 | Weekly totals of impressions and clicks only. Search queries are not published because they can contain people's names |
-| Codebase figures | The flautony.com source archive | Counts only (lines, routes, migrations, languages). No source code, configuration or keys published |
+| Verified product facts | The current Frontline Drive repository, read through the Lovable connection on December 18, 2026 | Facts only (claim stages, per-claim cost caps, languages, export controls). No source code, configuration or keys published |
+| Project dates | Lovable project record | Project created July 11, 2026 |
 
 ## Not published
 

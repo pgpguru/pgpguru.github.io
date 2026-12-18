@@ -55,6 +55,7 @@
         <span class="eyebrow">Commercial case study / June 2026 initial work · July 2026 project</span>
         <h1>Frontline Command Center.</h1>
         <p class="lead">Building a customer‑acquisition and claims‑management platform for a Brooklyn collision‑repair business.</p>
+        <p class="muted" style="margin-top:-4px">The platform is called Frontline Drive; Command Center is its staff dashboard.</p>
         <p class="body">When I started, the shop had little established online exposure. My goal was to help customers find the business, submit repair requests outside business hours and give staff a structured way to respond.</p>
         <p class="body" style="margin-top:10px"><strong>My role:</strong> Requirements, AI‑assisted development, API integration, workflow design, search engineering and application review.</p>
         <div class="buttons">
@@ -64,20 +65,11 @@
           <a class="button ghost" href="#implementation-evidence">Implementation evidence</a>
         </div>
       </div>
-      <div class="scene rs-scene reveal-init">
-        <div class="scene-inner">
-          <div class="float">
-            <canvas aria-label="Rotating procedural Porsche 911 GT3 RS 992 wireframe and ASCII illustration" class="rs-canvas" height="360" id="rs-model" role="img" width="640"></canvas>
-            <canvas role="img" aria-label="Same GT3 RS repair simulation" class="repair-mirror" height="360" width="640"></canvas>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;position:relative;z-index:4">
-              <button class="chipbtn" id="rs-toggle" type="button">Switch to wireframe</button>
-              <button class="chipbtn" id="rs-turn" type="button">Rotate 45°</button>
-            </div>
-            <p class="old-car-caption">992 GT3 RS · shared procedural model · drag either view to rotate</p>
-          </div>
-        </div>
-        <span class="scene-label">CONCEPT VISUAL / NOT PRODUCTION UI</span>
-      </div>
+      <figure class="hero-product">
+        <a class="hp-desk" href="#evidence-gallery" aria-label="Staff review of a test claim: see the evidence section"><img src="assets/img/evidence/command-center-findings.webp" width="1400" height="1258" fetchpriority="high" alt="Command Center showing AI damage findings for a test claim, labeled unverified, with photos removed"></a>
+        <img class="hp-phone" src="assets/img/evidence/estimate-step-1.webp" width="520" height="1125" alt="Customer estimate form, step 1 of 3, with placeholder data">
+        <figcaption>Real screens, test data. Staff review of a test claim, and the customer estimate form. <a class="inline" href="#evidence-gallery">See the evidence</a></figcaption>
+      </figure>
     </div>
   </header>
 
@@ -158,7 +150,7 @@
               <span class="meter-note">Example severity: unknown</span>
             </button>
           </div>
-          <p class="muted2" style="margin-top:10px">Example categorical confidence labels, not measured AI accuracy or actual damage. Select a region to explore the interface. Staff review is required.</p>
+          <p class="muted2" style="margin-top:10px">Example categorical confidence labels, not measured AI accuracy or actual damage. <a class="inline" href="#evidence-gallery">See a real recorded test claim</a>. Select a region to explore the interface. Staff review is required.</p>
         </div>
 
         <div class="kicker" id="stage-label" style="margin-top:20px">IMAGE / INTAKE</div>
@@ -250,13 +242,13 @@
     <details class="datatable"><summary>Show the data as a table</summary><div class="tablewrap"><table><thead><tr><th>Week of</th><th>Impressions</th><th>Clicks</th></tr></thead><tbody><tr><td>Jul 13</td><td>1,038</td><td>11</td></tr><tr><td>Jul 20</td><td>1,171</td><td>8</td></tr><tr><td>Jul 27</td><td>1,064</td><td>6</td></tr><tr><td>Aug 3</td><td>1,098</td><td>6</td></tr><tr><td>Aug 10</td><td>1,170</td><td>13</td></tr><tr><td>Aug 17</td><td>1,392</td><td>12</td></tr><tr><td>Aug 24</td><td>2,433</td><td>16</td></tr><tr><td>Aug 31</td><td>2,710</td><td>17</td></tr><tr><td>Sep 7</td><td>1,844</td><td>18</td></tr><tr><td>Sep 14</td><td>1,913</td><td>12</td></tr><tr><td>Sep 21</td><td>1,755</td><td>25</td></tr><tr><td>Sep 28</td><td>1,864</td><td>11</td></tr><tr><td>Oct 5</td><td>1,846</td><td>18</td></tr><tr><td>Oct 12</td><td>1,957</td><td>15</td></tr><tr><td>Oct 19</td><td>2,148</td><td>13</td></tr><tr><td>Oct 26</td><td>1,610</td><td>21</td></tr><tr><td>Nov 2</td><td>1,683</td><td>9</td></tr></tbody></table></div></details>
     <p class="muted2" style="margin-top:12px">Impressions and clicks measure visibility, not customers or revenue. The two exports used slightly different search-type filters ("Web" and "Web, text-based"). Search queries are not published because they can contain people's names.</p>
 
-    <h3 class="evh">The public site's codebase</h3>
+    <h3 class="evh">Verified in the current source</h3>
     <div class="metrics reveal-init">
-      <div class="metric"><strong>47.6k</strong><span>Lines of TypeScript (React components, routes and content)</span></div>
-      <div class="metric"><strong>50</strong><span>Routes, with 6 database migrations</span></div>
-      <div class="metric"><strong>12</strong><span>Languages, from English to Haitian Creole and Yiddish</span></div>
+      <div class="metric"><strong>10</strong><span>Claim stages, from New to Won or Lost</span></div>
+      <div class="metric"><strong>2 + 4</strong><span>Default cap per claim: AI calls and SerpApi searches, plus a monthly budget</span></div>
+      <div class="metric"><strong>12</strong><span>Languages, chosen per NYC borough from Census language data</span></div>
     </div>
-    <p class="muted2" style="margin-top:12px">Counted from the flautony.com source archive. Built with AI‑assisted development, so these numbers describe the project's size, not lines I typed by hand. Quality tooling in the repo: Vitest canonical-URL tests, Lighthouse CI, ESLint and Prettier.</p>
+    <p class="muted2" style="margin-top:12px">Checked against the Frontline Drive repository on December 18, 2026. Estimate exports (PDF, CSV, JSON) require a staff login with two-factor authentication, and each exported file is logged with its SHA‑256 hash against a saved estimate version. Quality checks run in GitHub Actions: Lighthouse CI and a canonical-URL test.</p>
   </section>
 
   <section id="chapter-5">
@@ -280,7 +272,7 @@
     </div>
     <div class="grid2">
       <article class="panel reveal-init"><h3>What is implemented in source</h3><p class="muted">A public‑facing website and source‑reviewed application components for structured intake, claims, estimates and search discovery.</p></article>
-      <article class="panel reveal-init"><h3>Search performance</h3><p class="muted">Search Console shows weekly impressions rising from about 1,000 in July to roughly 1,700–2,700 from late August on (see <a class="inline" href="#evidence-gallery">Evidence</a>). I also tracked 138 keywords in a Semrush campaign. Visibility is not revenue, and I keep detailed business analytics private.</p></article>
+      <article class="panel reveal-init"><h3>Search performance</h3><p class="muted">Search Console shows weekly impressions rising from about 1,000 in July to roughly 1,600–2,700 from late August on (see <a class="inline" href="#evidence-gallery">Evidence</a>). I also tracked 138 keywords in a Semrush campaign. Visibility is not revenue, and I keep detailed business analytics private.</p></article>
       <article class="panel reveal-init"><h3>Business goal</h3><p class="muted">The goal is to bring in repair inquiries without staff initiating every interaction. I have not established how much revenue or profit can be attributed to the website.</p></article>
       <article class="panel reveal-init"><h3>What I would measure next</h3><p class="muted">I would track qualified inquiries, inspection bookings, completed repairs, attributable revenue and staff time. These are measurement priorities, not reported results.</p></article>
       <article class="panel reveal-init"><h3>Development and evidence timeline</h3><p class="muted">June 2026: initial website work (my reported start date). July 11: connected application project created. During the following months I worked on search discovery, structured customer intake and operational workflows. By October, archived application records show AI damage findings and replacement‑part research. I continued developing the platform through December. I review search and application analytics, but keep detailed business metrics private.</p></article>
@@ -352,7 +344,7 @@
 </main>
 
 <script src="assets/js/site.js"></script>
-<script>(()=>{const c=document.getElementById('rs-model');if(!c)return;const views=[c,document.getElementById('rs-inspection')].filter(Boolean);if(!c.getContext('2d'))return;const root=document.documentElement,media=matchMedia('(prefers-reduced-motion: reduce)');let angle=-.65,mode='ascii',drag=false,lastX=0,prev=0,raf=0;const lines=[];const add=(a,b,k=1)=>lines.push([a,b,k]);const ring=(pts,k=1)=>pts.forEach((a,i)=>add(a,pts[(i+1)%pts.length],k));
+<script>(()=>{const views=[document.getElementById('rs-model'),document.getElementById('rs-inspection')].filter(Boolean);const c=views[0];if(!c)return;if(!c.getContext('2d'))return;const root=document.documentElement,media=matchMedia('(prefers-reduced-motion: reduce)');let angle=-.65,mode='ascii',drag=false,lastX=0,prev=0,raf=0;const lines=[];const add=(a,b,k=1)=>lines.push([a,b,k]);const ring=(pts,k=1)=>pts.forEach((a,i)=>add(a,pts[(i+1)%pts.length],k));
 // Original procedural mesh, in metres. X: longitudinal, Y: width, Z: height.
 const sections=[[-2.286,.76,.19,.59],[-2.12,.91,.16,.72],[-1.65,.95,.17,.79],[-1.25,.93,.18,.77],[-.65,.87,.18,.78],[0,.87,.18,.79],[.65,.94,.18,.83],[1.23,.95,.18,.84],[1.8,.94,.19,.78],[2.15,.86,.21,.67],[2.286,.72,.26,.58]];
 const rings=sections.map(([x,w,lo,hi])=>Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return [x,w*Math.sin(a),lo+(hi-lo)*(1+Math.cos(a))/2]}));rings.forEach((r,i)=>{ring(r,.55);if(i)r.forEach((a,j)=>add(a,rings[i-1][j],.65))});
@@ -365,7 +357,7 @@ let showBoxes=true,selected=-1;const regions=[{label:'01 / HIGH',color:'#6ee7b7'
 function annotate(ctx,project,light){if(!showBoxes||window.portfolioRepairFrame?.damage===0)return;ctx.save();ctx.font='bold 13px Menlo,monospace';ctx.textAlign='left';ctx.textBaseline='top';regions.forEach((r,i)=>{if(selected!==-1&&selected!==i)return;let [lo,hi]=r.bounds;let corners=[];for(const x of [lo[0],hi[0]])for(const y of [lo[1],hi[1]])for(const z of [lo[2],hi[2]])corners.push(project([x,y,z]));let x=Math.min(...corners.map(p=>p[0]))-7,y=Math.min(...corners.map(p=>p[1]))-7,w=Math.max(...corners.map(p=>p[0]))-x+7,h=Math.max(...corners.map(p=>p[1]))-y+7;const color=light?['#08734e','#925600','#a3163a'][i]:r.color;ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.fillStyle=color;ctx.globalAlpha=.09;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1;ctx.setLineDash([5,4]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);ctx.lineWidth=2.6;for(const [xx,yy,sx,sy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){ctx.beginPath();ctx.moveTo(xx+sx*12,yy);ctx.lineTo(xx,yy);ctx.lineTo(xx,yy+sy*12);ctx.stroke()}let tx=Math.max(3,Math.min(544,x)),ty=Math.max(3,y-19);ctx.fillStyle=light?'#ffffff':'#101015';ctx.fillRect(tx,ty,91,18);ctx.fillStyle=color;ctx.fillText(r.label,tx+3,ty+2);});ctx.restore()}
 const stop=()=>root.classList.contains('real-car-ready')||root.classList.contains('motion-off')||media.matches||document.hidden;function drawView(c){const ctx=c.getContext("2d");if(!ctx)return;const W=640,H=360;ctx.clearRect(0,0,W,H);const fx=window.portfolioRepairFrame||{damage:0,travel:0,coat:0};const light=root.dataset.theme==='light', C= Math.cos(angle),S=Math.sin(angle),project=([x,y,z])=>{let dent=fx.damage*Math.exp(-((x+1.7)**2/.42+(y-.78)**2/.3+(z-.5)**2/.13));y-=.23*dent;let a=x*C-y*S,b=x*S+y*C;return [320+a*104,190+b*39-(z-.55)*105,b]};const projected=lines.map(([a,b,k])=>[project(a),project(b),k]).sort((a,b)=>(a[0][2]+a[1][2])-(b[0][2]+b[1][2]));if(mode==='wire'){for(const [a,b,k] of projected){ctx.strokeStyle=light?`rgba(214,180,8,${k})`:`rgba(245,209,15,${k})`;ctx.lineWidth=k>.9?1.8:1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}else{const grid=new Map(),dx=6,dy=9;for(const [a,b,k] of projected){let n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(let i=0;i<=n;i++){let t=i/n,x=Math.round((a[0]+(b[0]-a[0])*t)/dx),y=Math.round((a[1]+(b[1]-a[1])*t)/dy),depth=a[2]+(b[2]-a[2])*t,v=Math.max(.15,Math.min(1,k*.65+(depth+2.5)*.07));grid.set(x+','+y,[x,y,v]);}}ctx.font='10px Menlo,monospace';ctx.textAlign='center';ctx.textBaseline='middle';for(const [x,y,v] of grid.values()){ctx.fillStyle=light?`rgba(140,111,0,${v})`:`rgba(${Math.round(41+60*v)},${Math.round(151+60*v)},255,${v})`;ctx.fillText('.:+*#%@'[Math.min(6,Math.floor(v*7))],x*dx,y*dy)}}annotate(ctx,project,light)}
 function draw(){for(const view of views)drawView(view);window.portfolioRepairRefresh?.()};window.portfolioCar={draw:drawView,refresh:draw,angle:v=>{angle=v;draw()},mode:v=>{mode=v;draw()},boxes:v=>{showBoxes=v;draw()},region:v=>{selected=v;draw()}};
-function tick(t){raf=0;if(stop())return;if(t-prev>32){if(!drag)angle+=.009;draw();prev=t}raf=requestAnimationFrame(tick)}function sync(){if(raf)cancelAnimationFrame(raf);raf=0;draw();if(!stop())raf=requestAnimationFrame(tick)}for(const c of views){c.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(drag){angle+=(e.clientX-lastX)*.012;lastX=e.clientX;draw()}});for(const e of ['pointerup','pointercancel'])c.addEventListener(e,()=>drag=false);}document.getElementById('rs-boxes').addEventListener('click',e=>{showBoxes=!showBoxes;e.currentTarget.textContent=showBoxes?'Boxes on':'Boxes off';e.currentTarget.setAttribute('aria-pressed',String(showBoxes));draw()});document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.region);selected=selected===n?-1:n;document.querySelectorAll('[data-region]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.region)===selected)));draw()}));document.getElementById('rs-toggle').addEventListener('click',e=>{mode=mode==='ascii'?'wire':'ascii';e.currentTarget.textContent=mode==='ascii'?'Switch to wireframe':'Switch to ASCII';draw()});document.getElementById('rs-turn').addEventListener('click',()=>{angle+=Math.PI/4;draw()});new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class','data-theme']});media.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync()})();</script>
+function tick(t){raf=0;if(stop())return;if(t-prev>32){if(!drag)angle+=.009;draw();prev=t}raf=requestAnimationFrame(tick)}function sync(){if(raf)cancelAnimationFrame(raf);raf=0;draw();if(!stop())raf=requestAnimationFrame(tick)}for(const c of views){c.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(drag){angle+=(e.clientX-lastX)*.012;lastX=e.clientX;draw()}});for(const e of ['pointerup','pointercancel'])c.addEventListener(e,()=>drag=false);}document.getElementById('rs-boxes')?.addEventListener('click',e=>{showBoxes=!showBoxes;e.currentTarget.textContent=showBoxes?'Boxes on':'Boxes off';e.currentTarget.setAttribute('aria-pressed',String(showBoxes));draw()});document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.region);selected=selected===n?-1:n;document.querySelectorAll('[data-region]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.region)===selected)));draw()}));document.getElementById('rs-toggle')?.addEventListener('click',e=>{mode=mode==='ascii'?'wire':'ascii';e.currentTarget.textContent=mode==='ascii'?'Switch to wireframe':'Switch to ASCII';draw()});document.getElementById('rs-turn')?.addEventListener('click',()=>{angle+=Math.PI/4;draw()});new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class','data-theme']});media.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync()})();</script>
 <script defer src="assets/js/repair-cycle.js"></script>
 </body>
 </html>

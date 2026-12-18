@@ -112,7 +112,7 @@ GitHub Pages redeploys from `main` within a minute or two of a push. This one sc
 | [Archivo](https://fonts.google.com/specimen/Archivo) variable font | SIL OFL 1.1, `assets/fonts/LICENSE-OFL.txt` |
 | [Porsche 911 GT3 RS (992) model](https://willitblender.dev/assets/631920c3-eed7-415e-a7b6-c936a14dd682) by WillItBlender | Listed CC0. Not Porsche CAD; not affiliated with Porsche |
 
-The design and code are my own. [docs/INSPIRATION.md](docs/INSPIRATION.md) lists the sites I studied and what I took from each. No third-party site code or assets were copied.
+I designed and built the site with AI-assisted development (Claude), the same way I build Frontline. [docs/INSPIRATION.md](docs/INSPIRATION.md) lists the sites studied and what was taken from each as an idea. No third-party site code or assets were copied.
 
 ## About the content
 
