@@ -60,10 +60,12 @@ The homepage is styled as a paint booth: the colors come from primer grey, the c
 │   │   └── repair-cycle.js  Frontline page: 3D repair-journey demo
 │   ├── models/gt3rs.glb  Draco-compressed car model (0.95 MB)
 │   ├── fonts/            Archivo variable font (width axis) + OFL license
-│   ├── img/              Poster fallback, social preview image, grain texture
+│   ├── img/              Poster fallback, social preview, grain texture, evidence/ screenshots
 │   └── vendor/           Local copies of three.js, GSAP, Lenis (with licenses)
 ├── docs/
-│   └── INSPIRATION.md    The reference sites studied for this design
+│   ├── INSPIRATION.md    The reference sites studied for this design
+│   ├── EVIDENCE.md       What real project material is published and how it was cleaned
+│   └── QA.md             Latest test results and fixes
 └── scripts/
     └── publish.sh        Preview, check and publish in one command
 ```
@@ -118,3 +120,4 @@ The design and code are my own. [docs/INSPIRATION.md](docs/INSPIRATION.md) lists
 - Frontline features reflect the reviewed source modules. Revenue generation is a goal, not a verified financial result.
 - Client records and proprietary security information are excluded. The estimating demo uses no live customer data and makes no paid API calls.
 - The 3D damage and repair animation is illustrative, not a customer repair record.
+- Real screenshots and search data on the Frontline page follow [docs/EVIDENCE.md](docs/EVIDENCE.md): test records and placeholder data only, with customer details removed before capture.

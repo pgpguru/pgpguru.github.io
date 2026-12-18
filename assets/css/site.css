@@ -17,7 +17,7 @@ h1,h2{font-stretch:115%;letter-spacing:-.03em}
   --line-soft:rgba(242,241,236,.07);
   --ink:#f2f1ec;
   --muted:#b0b4b8;
-  --muted2:#8b9095;
+  --muted2:#a4a9ae;
   --accent:#f5d10f;
   --accent-ink:#1d1f21;
   --ok:#5fcf80;
@@ -40,7 +40,7 @@ h1,h2{font-stretch:115%;letter-spacing:-.03em}
   --line-soft:rgba(0,0,0,.06);
   --ink:#1d1d1f;
   --muted:#6e6e73;
-  --muted2:#86868b;
+  --muted2:#5f5f64;
   --accent:#8c6f00;
   --accent-ink:#ffffff;
   --ok:#1f9d4a;
@@ -295,3 +295,35 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border:
 @media(max-width:420px){
   .wrap{padding:0 18px}
 }
+
+/* ---------- Evidence gallery (frontline.html) ---------- */
+.evh{margin:44px 0 6px;font-size:22px;letter-spacing:-.01em}
+.evp{max-width:64ch;margin:0 0 18px}
+.phones{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.phones:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.phone{flex:0 0 clamp(180px,22vw,230px);margin:0;scroll-snap-align:start}
+.phone img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:#fff}
+.phone figcaption,.shot figcaption{font-size:14px;line-height:1.45;color:var(--muted);margin-top:10px}
+.phone figcaption b,.shot figcaption b,.chartcard figcaption b{display:block;color:var(--ink);font-weight:650}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shot{margin:0}
+.shot img{width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--line)}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
+.charts{margin-top:4px}
+.chartcard{margin:0;padding:20px 20px 12px;position:relative}
+.chartcard figcaption{font-size:14px;color:var(--muted);margin-bottom:8px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .tick{fill:var(--muted2);font:12px "Archivo",sans-serif}
+.chart .val{fill:var(--ink);font:600 12px "Archivo",sans-serif}
+.chart .bar path{fill:var(--accent);transition:opacity .15s}
+.chart .bar .hit{fill:transparent}
+.chart:hover .bar path,.chart:focus-within .bar path{opacity:.45}
+.chart .bar:hover path,.chart .bar:focus path{opacity:1}
+.chart .bar:focus{outline:none}
+.chart .bar:focus-visible .hit{stroke:var(--accent);stroke-width:1.5}
+.charttip{position:absolute;pointer-events:none;background:var(--panel-solid);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;box-shadow:var(--shadow);transform:translate(-50%,-115%);opacity:0;transition:opacity .12s;z-index:5}
+.charttip.on{opacity:1}
+.datatable{margin-top:14px}
+.datatable summary{cursor:pointer;color:var(--muted);font-size:14px}
+.datatable table{margin-top:10px;font-variant-numeric:tabular-nums}

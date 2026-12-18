@@ -168,8 +168,13 @@ img { max-width: 100%; display: block; }
   will-change: transform, opacity;
 }
 .hero-name .line { display: block; overflow: hidden; padding: 0 .04em; }
-.hero-name .line > span { display: inline-block; transform: translateY(105%); }
-.hero-name .line:nth-child(2) { color: transparent; -webkit-text-stroke: 1.5px rgba(242,241,236,.8); }
+.hero-name .line > span { display: inline-block; }
+/* Unlit booth: the name is present from first paint, dim until the lights come on */
+.hero-name { color: #5c6065; transition: color 1.2s var(--ease-out); }
+.hero-name .line:nth-child(2) { transition: -webkit-text-stroke-color 1.2s var(--ease-out); }
+.is-lit .hero-name { color: var(--ink); }
+.hero-name .line:nth-child(2) { color: transparent; -webkit-text-stroke: 1.5px rgba(242,241,236,.25); }
+.is-lit .hero-name .line:nth-child(2) { -webkit-text-stroke-color: rgba(242,241,236,.8); }
 
 .hero-foot {
   position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(22px, 4vh, 40px);
@@ -182,14 +187,14 @@ img { max-width: 100%; display: block; }
 .hero-hint .wheel { width: 20px; height: 32px; border: 1.5px solid var(--muted); border-radius: 12px; position: relative; }
 .hero-hint .wheel::after { content: ""; position: absolute; left: 50%; top: 6px; width: 2px; height: 6px; margin-left: -1px; border-radius: 2px; background: var(--yellow); animation: wheel 1.8s var(--ease-out) infinite; }
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
-.hero-foot > * { opacity: 0; transform: translateY(14px); }
 
 /* Walkaround: annotation layer + tape labels */
 .annot { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .annot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .annot line { stroke: var(--tape); stroke-width: 1.25; stroke-dasharray: 3 4; }
 .annot circle.pin { fill: var(--yellow); }
-.annot circle.halo { fill: none; stroke: var(--yellow); stroke-width: 1.25; }
+.annot circle.halo { fill: none; stroke: var(--yellow); stroke-width: 1.25; transform-box: fill-box; transform-origin: center; animation: halo 1.8s ease-in-out infinite; }
+@keyframes halo { 0%, 100% { transform: scale(.75); opacity: 1; } 50% { transform: scale(1.25); opacity: .5; } }
 
 .station {
   position: absolute; z-index: 4;
@@ -361,7 +366,8 @@ img { max-width: 100%; display: block; }
 .reduce .grain { animation: none; }
 .reduce .booth { height: auto; }
 .reduce .booth-stage { position: relative; height: 100vh; }
-.reduce .hero-name .line > span, .reduce .hero-foot > * { transform: none; opacity: 1; }
+.reduce .hero-name { color: var(--ink); }
+.reduce .hero-name .line:nth-child(2) { -webkit-text-stroke-color: rgba(242,241,236,.8); }
 .reduce .station, .reduce .walk, .reduce .annot, .reduce .scan-caption { display: none; }
 .reduce .redact { --r: 0%; }
 .reduce .rack { height: auto; }

@@ -292,7 +292,8 @@ async function initScene() {
   } catch (err) {
     return fail('WebGL unavailable');
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  const small = innerWidth <= 720;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.25 : 1.75));
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -315,7 +316,7 @@ async function initScene() {
   const key = new THREE.DirectionalLight(0xffffff, reduce ? 2.6 : 0);
   key.position.set(1.5, 9, 3);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(small ? 512 : 1024, small ? 512 : 1024);
   Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
   key.shadow.radius = 6; key.shadow.bias = -0.0004;
   scene.add(key);
@@ -425,6 +426,7 @@ async function initScene() {
   const state = { intro: reduce ? 1 : 0, mx: 0, my: 0, light: reduce ? 0 : 0 };
   const tmpPos = new THREE.Vector3(), tmpLook = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
 
+  let lastSig = '';
   function frame(dt, time) {
     const p = boothP;
     // Pointer parallax eases toward the pointer
@@ -481,7 +483,10 @@ async function initScene() {
     scanner.position.z = zs;
     xrayMat.uniforms.uTime.value = time;
 
-    renderer.render(scene, camera);
+    // Render only when something visible changed (saves battery and main-thread time)
+    const sig = [p.toFixed(4), state.mx.toFixed(3), state.my.toFixed(3), state.intro.toFixed(3), state.light.toFixed(3), innerWidth, innerHeight].join('|');
+    const animating = xray.visible; // the X-ray shader has moving scan lines
+    if (sig !== lastSig || animating) { renderer.render(scene, camera); lastSig = sig; }
 
     // Annotation line from the active label to its anchor on the car
     if (!reduce && activeStation >= 0) {
@@ -496,7 +501,6 @@ async function initScene() {
       annotLine.setAttribute('x1', lx); annotLine.setAttribute('y1', ly);
       annotLine.setAttribute('x2', ax); annotLine.setAttribute('y2', ay);
       [annotPin, annotHalo].forEach((c) => { c.setAttribute('cx', ax); c.setAttribute('cy', ay); });
-      annotHalo.setAttribute('r', (10 + Math.sin(time * 3) * 3).toFixed(1));
       annot.style.opacity = o.toFixed(3);
     } else {
       annot.style.opacity = 0;
@@ -523,7 +527,30 @@ function fail(reason) {
 }
 
 /* ---------- Intro: booth lights click on ---------- */
+let introStarted = false, carIntroStarted = false, stageLights = 0;
+function setStageLights(v) { stageLights = Math.max(stageLights, v); $('.booth-stage').style.setProperty('--lights', stageLights); }
+function introCar(tl) {
+  // Lights and camera: runs with the text, or later if the model arrives late
+  if (carIntroStarted || !three.ready || !hasGsap || reduce) return;
+  carIntroStarted = true;
+  tl = tl || gsap.timeline();
+  const stage = $('.booth-stage');
+  const lights = { v: 0 };
+  tl.to(lights, {
+    v: 1, duration: 1.6, ease: 'power2.inOut',
+    onUpdate: () => {
+      setStageLights(lights.v);
+      three.scene.environmentIntensity = lights.v;
+      three.key.intensity = lights.v * 2.6;
+      three.rim.intensity = lights.v * 1.4;
+      three.state.light = lights.v;
+    },
+  }, 0.3);
+  tl.to(three.state, { intro: 1, duration: 2.6, ease: 'power2.inOut' }, 0.2);
+}
 function intro() {
+  if (introStarted) return;
+  introStarted = true;
   loaderEl.classList.add('is-done');
   const lines = $$('.hero-name .line > span');
   const strips = $$('.booth-strips i');
@@ -531,6 +558,7 @@ function intro() {
   if (!hasGsap || reduce) {
     strips.forEach((s) => (s.style.opacity = 1));
     stage.style.setProperty('--lights', 1);
+    stage.classList.add('is-lit');
     introDone = true;
     return;
   }
@@ -539,22 +567,10 @@ function intro() {
   strips.forEach((s, i) => {
     tl.to(s, { keyframes: [{ opacity: 0.9, duration: 0.05 }, { opacity: 0.1, duration: 0.07 }, { opacity: 1, duration: 0.05 }, { opacity: 0.35, duration: 0.06 }, { opacity: 1, duration: 0.1 }], ease: 'none' }, 0.25 + i * 0.22);
   });
-  const lights = { v: 0 };
-  tl.to(lights, {
-    v: 1, duration: 1.6, ease: 'power2.inOut',
-    onUpdate: () => {
-      stage.style.setProperty('--lights', lights.v);
-      if (three.ready) {
-        three.scene.environmentIntensity = lights.v;
-        three.key.intensity = lights.v * 2.6;
-        three.rim.intensity = lights.v * 1.4;
-        three.state.light = lights.v;
-      }
-    },
-  }, 0.3);
-  if (three.ready) tl.to(three.state, { intro: 1, duration: 2.6, ease: 'power2.inOut' }, 0.2);
-  tl.to(lines, { y: 0, duration: 1.3, stagger: 0.1, ease: 'expo.out' }, 0.9);
-  tl.to('.hero-foot > *', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 1.6);
+  if (three.ready) introCar(tl);
+  else { const l = { v: 0 }; tl.to(l, { v: 1, duration: 1.6, ease: 'power2.inOut', onUpdate: () => setStageLights(l.v) }, 0.3); }
+  tl.call(() => stage.classList.add('is-lit'), null, 0.62);
+  tl.fromTo(lines, { letterSpacing: '0.02em' }, { letterSpacing: '-0.045em', duration: 1.8, stagger: 0.08, ease: 'expo.out' }, 0.62);
 }
 
 /* ---------- Main loop ---------- */
@@ -570,13 +586,17 @@ function loop(now) {
 
 (async function start() {
   if (!reduce) requestAnimationFrame(loop);
-  // Don't let a slow model hold the page hostage
+  // The headline is the page's main content: never hold it behind the 3D download
+  const textTimer = setTimeout(() => intro(), 1600);
   const timeout = new Promise((r) => setTimeout(() => r('timeout'), 15000));
   const result = await Promise.race([initScene(), timeout]);
   if (result === 'timeout' && !three.ready) fail('Model took too long');
   if (reduce) { updateBooth(); if (three.ready) three.frame(0.016, 0); }
-  // Give the first frame a moment to compile shaders before revealing
-  requestAnimationFrame(() => requestAnimationFrame(intro));
+  // Model ready: reveal now if the text is still waiting, otherwise light up the car
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    clearTimeout(textTimer);
+    if (!introStarted) intro(); else if (three.ready) introCar();
+  }));
   if (hasGsap) ScrollTrigger.refresh();
 })();
 
