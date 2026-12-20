@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="What I learned and built in the Columbia Engineering cybersecurity and full-stack web development boot camps" name="description"/>
+<title>Columbia Engineering boot camps | Hashim Malik</title>
+<link rel="stylesheet" href="assets/css/site.css"/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main navigation" class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">HM</span> Hashim Malik</a>
+    <div class="navlinks">
+      <a href="frontline.html">Frontline</a>
+      <a href="security.html">Security &amp; DLP</a>
+      <a aria-current="page" href="education.html">Education</a>
+      <a href="index.html#work">Projects</a>
+      <a href="https://github.com/pgpguru">GitHub ↗</a>
+    </div>
+    <div class="navtools">
+      <button class="iconbtn" aria-label="Switch to light appearance" data-theme-toggle type="button">◐</button>
+      <button class="iconbtn" aria-pressed="false" data-motion-toggle type="button" style="width:auto;border-radius:980px;padding:0 10px;font-size:12px">Motion on</button>
+      <button class="iconbtn navburger" aria-label="Open menu" data-nav-open type="button">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="sheet" data-nav-sheet>
+  <div class="sheet-top">
+    <span class="brand"><span class="mark">HM</span> Hashim Malik</span>
+    <button class="iconbtn" aria-label="Close menu" data-nav-close type="button">✕</button>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="frontline.html">Frontline</a>
+  <a href="security.html">Security &amp; DLP</a>
+  <a href="education.html">Education</a>
+  <a href="index.html#work">Projects</a>
+  <a href="https://github.com/pgpguru">GitHub ↗</a>
+  <div class="sheet-tools">
+    <button class="iconbtn" aria-label="Switch appearance" data-theme-toggle type="button">◐</button>
+    <button class="iconbtn" aria-pressed="false" data-motion-toggle type="button" style="width:auto;border-radius:980px;padding:0 10px;font-size:12px">Motion on</button>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Education / Columbia Engineering</span>
+        <h1>Two boot camps, and what I built in them.</h1>
+        <p class="lead">I took two part-time certificate boot camps through Columbia Engineering: cybersecurity first, then full-stack web development.</p>
+        <p class="body">The cybersecurity course gave me the infrastructure and logging skills I later used in enterprise DLP work. The full-stack course taught me to build complete web applications, which is how I build the Frontline platform today. Below is what each course covered and the work I made, with links to the code.</p>
+        <div class="buttons">
+          <a class="button primary" href="#cyber">Cybersecurity</a>
+          <a class="button" href="#fullstack">Full-stack development</a>
+        </div>
+      </div>
+      <figure class="dlp-tiers reveal-init" aria-label="The two boot camps at a glance">
+        <ol>
+          <li><b>Cybersecurity</b><span>Cohort started July 2020. Cloud networks, Linux, logging and monitoring, assessment and reporting.</span></li>
+          <li><b>Full-stack web development</b><span>Cohort started May 2021. 22 units, from HTML and CSS to React, GraphQL and the MERN stack.</span></li>
+          <li><b>Applied since</b><span>Enterprise DLP support at GTB (2021–2025) and the Frontline platform (2026).</span></li>
+        </ol>
+        <figcaption>Both were part-time certificate programs.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <nav aria-label="Page sections" class="chapter-nav">
+    <a href="#cyber">Cybersecurity lab</a>
+    <a href="#fullstack">Full-stack units</a>
+    <a href="#team">Team project</a>
+    <a href="#carried">What I use today</a>
+  </nav>
+
+  <!-- ===================== CYBERSECURITY ===================== -->
+  <section id="cyber">
+    <div class="sectionhead"><div><span class="kicker">01 / Cybersecurity boot camp, 2020</span><h2>A monitored cloud network I deployed myself</h2></div></div>
+    <p class="body" style="margin-bottom:22px">My main project was a small network on Microsoft Azure. I put three intentionally vulnerable web servers behind a load balancer and a jump box, deployed everything with Ansible, and sent their logs and metrics to an ELK server so I could watch activity in Kibana.</p>
+
+    <div class="grid2">
+      <figure class="panel lab reveal-init" aria-label="Diagram of the Azure lab network">
+        <svg viewBox="0 0 540 320" role="img" aria-labelledby="lab-title lab-desc">
+          <title id="lab-title">Azure lab network</title>
+          <desc id="lab-desc">An administrator connects over SSH to a jump box. The jump box manages three DVWA web servers and an ELK server with Ansible. A load balancer sends web traffic to the three web servers. Filebeat and Metricbeat on the web servers send data to the ELK server, which sits in its own network.</desc>
+          <rect class="zone" x="118" y="14" width="292" height="268" rx="16"/>
+          <text class="zone-label" x="132" y="36">Lab network, behind a security group</text>
+          <rect class="zone" x="424" y="96" width="108" height="120" rx="16"/>
+          <text class="zone-label" x="436" y="118">ELK network</text>
+          <g class="node"><rect x="8" y="140" width="92" height="50" rx="10"/><text x="54" y="162">Admin PC</text><text class="sub" x="54" y="178">SSH only</text></g>
+          <g class="node"><rect x="136" y="140" width="110" height="50" rx="10"/><text x="191" y="162">Jump box</text><text class="sub" x="191" y="178">Ansible + Docker</text></g>
+          <g class="node"><rect x="294" y="54" width="100" height="40" rx="10"/><text x="344" y="78">Load balancer</text></g>
+          <g class="node hot"><rect x="294" y="118" width="100" height="34" rx="10"/><text x="344" y="140">Web 1 · DVWA</text></g>
+          <g class="node hot"><rect x="294" y="168" width="100" height="34" rx="10"/><text x="344" y="190">Web 2 · DVWA</text></g>
+          <g class="node hot"><rect x="294" y="218" width="100" height="34" rx="10"/><text x="344" y="240">Web 3 · DVWA</text></g>
+          <g class="node elk"><rect x="438" y="132" width="80" height="62" rx="10"/><text x="478" y="158">ELK</text><text class="sub" x="478" y="176">Kibana</text></g>
+          <path class="link" d="M100 165H136"/>
+          <path class="link dash" d="M246 165C270 165 270 135 294 135M246 165C270 165 270 185 294 185M246 165C270 165 270 235 294 235"/>
+          <path class="link dash" d="M200 140C230 40 420 30 470 132"/>
+          <path class="link" d="M344 94V118"/>
+          <path class="link beat" d="M394 135C416 135 420 150 438 152M394 185C416 185 420 170 438 168M394 235C420 235 424 190 438 184"/>
+          <g class="legend"><path class="link" d="M118 304h22"/><text x="146" y="308">web traffic</text><path class="link dash" d="M226 304h22"/><text x="254" y="308">Ansible over SSH</text><path class="link beat" d="M366 304h22"/><text x="394" y="308">Filebeat / Metricbeat</text></g>
+        </svg>
+        <figcaption class="muted2">Redrawn from my original lab diagram, without its public IP addresses.</figcaption>
+      </figure>
+
+      <div class="panel reveal-init">
+        <span class="num">WHAT I DID</span>
+        <ul class="ticks">
+          <li>Wrote Ansible playbooks that install Docker and start the DVWA containers and the ELK container.</li>
+          <li>Allowed admin access only through the jump box, so no web server took SSH from the internet.</li>
+          <li>Installed Filebeat and Metricbeat on each web server and checked the incoming data in Kibana.</li>
+          <li>Wrote Bash scripts to set up a new server (admin user, locked root account, file permissions) and to write a system audit report.</li>
+          <li>Took part in an authorized three-day offensive exercise: assessment, a written report and remediation advice.</li>
+        </ul>
+        <div class="tags"><span class="tag">Azure</span><span class="tag">Ansible</span><span class="tag">Docker</span><span class="tag">ELK / Kibana</span><span class="tag">Filebeat</span><span class="tag">Bash</span><span class="tag">Linux hardening</span></div>
+        <p style="margin-top:18px"><a class="inline" href="https://github.com/pgpguru/scripts">Playbooks and scripts on GitHub ↗</a></p>
+      </div>
+    </div>
+
+    <div class="grid3 learned reveal-init">
+      <article class="panel"><h3>Infrastructure as code</h3><p class="muted">A playbook rebuilds a server the same way every time. A manual setup is hard to repeat.</p></article>
+      <article class="panel"><h3>Least privilege</h3><p class="muted">One controlled way in, a locked root account and narrow firewall rules make a system easier to defend.</p></article>
+      <article class="panel"><h3>Logs are evidence</h3><p class="muted">Central logging lets you answer what happened. That idea carried straight into reviewing DLP events at GTB.</p></article>
+    </div>
+  </section>
+
+  <!-- ===================== FULL STACK ===================== -->
+  <section id="fullstack">
+    <div class="sectionhead"><div><span class="kicker">02 / Full-stack boot camp, 2021</span><h2>22 units, 18 homework projects</h2></div></div>
+    <p class="body" style="margin-bottom:26px">Most units ended with a homework project built to a written brief, and two pairs of units were team projects. I kept every homework project in its own repository. In 2026 I repaired the ones that no longer ran and rewrote their READMEs.</p>
+
+    <div class="phase reveal-init">
+      <div class="phase-head"><span class="kicker">Units 01–06</span><h3>The browser</h3><p class="muted">Semantic HTML and accessibility, CSS layout, JavaScript and the DOM, browser storage, jQuery, and data from third-party APIs.</p></div>
+      <div class="proj-grid">
+        <a class="proj" href="https://pgpguru.github.io/01-refactor/"><b>01 · Accessible refactor</b><span>Rebuilt a marketing page with semantic HTML and alt text.</span><i>Live demo</i></a>
+        <a class="proj" href="https://github.com/pgpguru/Portfolio-main"><b>02 · First portfolio</b><span>My first portfolio page, laid out with Flexbox.</span><i>Code</i></a>
+        <a class="proj" href="https://pgpguru.github.io/03-pswd_gen/"><b>03 · Password generator</b><span>Builds a random password from the length and character types you pick.</span><i>Live demo</i></a>
+        <a class="proj" href="https://pgpguru.github.io/fantastic-guide/"><b>04 · Timed code quiz</b><span>75-second quiz with a time penalty for wrong answers and saved high scores.</span><i>Live demo</i></a>
+        <a class="proj" href="https://pgpguru.github.io/improved-dollop/"><b>05 · Work day scheduler</b><span>Hourly planner that colors past, present and future hours and keeps your notes.</span><i>Live demo</i></a>
+        <a class="proj" href="https://pgpguru.github.io/bug-free-octo-enigma/"><b>06 · Weather dashboard</b><span>City search with current weather and a five-day forecast from the OpenWeather API.</span><i>Live demo</i></a>
+      </div>
+    </div>
+
+    <div class="phase reveal-init">
+      <div class="phase-head"><span class="kicker">Units 09–14</span><h3>The server</h3><p class="muted">Node.js, object-oriented code with unit tests, Express APIs, SQL, the Sequelize ORM, and server-rendered MVC apps with logins.</p></div>
+      <div class="proj-grid">
+        <a class="proj" href="https://github.com/pgpguru/readmegen"><b>09 · README generator</b><span>Command-line tool that asks questions and writes a README file.</span><i>Code</i></a>
+        <a class="proj" href="https://pgpguru.github.io/ubiquitous-doodle/"><b>10 · Team profile generator</b><span>Classes for each role, Jest tests, and an HTML team page as output.</span><i>Live demo</i></a>
+        <a class="proj" href="https://github.com/pgpguru/verbose-octo-computing-machine"><b>11 · Note taker</b><span>Express API that saves, lists and deletes notes in a JSON file.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/cuddly-octo-computing-machine"><b>12 · Employee tracker</b><span>Command-line app to view and update departments, roles and staff in MySQL.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/E-commerce-main"><b>13 · E-commerce back end</b><span>REST API for products, categories and tags with Sequelize models.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/blog-main"><b>14 · Tech blog</b><span>MVC blog with Handlebars views, sessions, posts and comments.</span><i>Code</i></a>
+      </div>
+    </div>
+
+    <div class="phase reveal-init">
+      <div class="phase-head"><span class="kicker">Units 17–22</span><h3>Data, offline apps and React</h3><p class="muted">Regular expressions, MongoDB, progressive web apps, React, GraphQL with Apollo, and app-wide state with Redux.</p></div>
+      <div class="proj-grid">
+        <a class="proj" href="https://github.com/pgpguru/regex-main"><b>17 · Regular expressions</b><span>Started as a tutorial. I later added country, file-name and redaction patterns with tests.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/workout--main"><b>18 · Fitness tracker</b><span>Logs workouts in MongoDB and charts the last seven.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/budget-tracker-main"><b>19 · Offline budget tracker</b><span>A service worker and IndexedDB keep it working offline, then it syncs.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/profoliot--react-main"><b>20 · React portfolio</b><span>My portfolio rebuilt as React components.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/book-search-main"><b>21 · Book search</b><span>MERN app with a GraphQL API, Apollo and token-based logins.</span><i>Code</i></a>
+        <a class="proj" href="https://github.com/pgpguru/redux-store-main"><b>22 · Online store</b><span>MERN store with Redux state and a Stripe test checkout.</span><i>Code</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="sectionhead"><div><span class="kicker">03 / Team project</span><h2>Codevana</h2></div></div>
+    <div class="grid2">
+      <article class="panel reveal-init">
+        <span class="num">UNITS 15–16 · TEAM OF THREE</span>
+        <h3>One search across coding resources</h3>
+        <p class="muted">Codevana let programmers search several coding sites in one place and save their favorite pages. We built it with Node.js, Express, MySQL, Sequelize and Handlebars.</p>
+        <p style="margin-top:16px"><a class="inline" href="https://github.com/CodingNav/Codevana">Team repository ↗</a></p>
+      </article>
+      <article class="panel reveal-init">
+        <span class="num">MY PART</span>
+        <ul class="ticks">
+          <li>Sign-up, login and logout routes, and the front-end scripts that call them.</li>
+          <li>The user model, with passwords hashed by bcrypt.</li>
+          <li>The MySQL connection and database schema.</li>
+          <li>The ESLint setup the team used.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="carried">
+    <div class="sectionhead"><div><span class="kicker">04 / Since then</span><h2>What I still use</h2></div></div>
+    <div class="panel tablewrap reveal-init">
+      <table>
+        <thead><tr><th>Learned in the boot camps</th><th>Where I used it later</th></tr></thead>
+        <tbody>
+          <tr><td>Central logging, Linux and Bash</td><td>Reviewing DLP events and troubleshooting customer policies at GTB</td></tr>
+          <tr><td>Regular expressions</td><td>Writing international detection patterns for DLP compliance packages</td></tr>
+          <tr><td>React, APIs and SQL</td><td>The <a class="inline" href="frontline.html">Frontline platform</a>: React, TypeScript and a Postgres database</td></tr>
+          <tr><td>Logins and password hashing</td><td>Frontline's staff logins, where data exports also need a second sign-in factor</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The courses were delivered by Trilogy Education (2U) for Columbia Engineering. Their lesson material is not mine to publish, so this page shows only my own work and describes each topic in my own words.</p>
+  </section>
+
+  <footer class="foot">
+    <span>Hashim Malik</span>
+    <span>Professional portfolio</span>
+    <a href="https://www.linkedin.com/in/hashim-m-9590031aa/">LinkedIn</a>
+    <a href="https://github.com/pgpguru">GitHub</a>
+    <span class="spacer"></span>
+    <a href="#main">Back to top ↑</a>
+  </footer>
+
+</main>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

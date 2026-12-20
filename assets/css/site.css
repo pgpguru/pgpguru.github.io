@@ -346,3 +346,36 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel2);border:
 .dlp-tiers b{display:block;font-size:18px;margin-bottom:2px}
 .dlp-tiers span{color:var(--muted);font-size:15px;line-height:1.45}
 .dlp-tiers figcaption{margin-top:14px;font-size:13px;color:var(--muted2)}
+
+/* ---------- education page ---------- */
+.lab{margin:0;padding:20px}
+.lab svg{width:100%;height:auto;display:block}
+.lab .zone{fill:none;stroke:var(--line);stroke-dasharray:4 4}
+.lab .zone-label{fill:var(--muted2);font:600 10px ui-monospace,monospace;letter-spacing:.04em}
+.lab .node rect{fill:var(--panel2);stroke:var(--line)}
+.lab .node.hot rect{stroke:var(--bad)}
+.lab .node.elk rect{stroke:var(--accent)}
+.lab .node text{fill:var(--ink);font:600 11.5px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-anchor:middle}
+.lab .node text.sub{fill:var(--muted);font-weight:400;font-size:10px}
+.lab .link{fill:none;stroke:var(--muted);stroke-width:1.4}
+.lab .link.dash{stroke-dasharray:5 4;stroke:var(--muted2)}
+.lab .link.beat{stroke:var(--accent)}
+.lab .legend text{fill:var(--muted);font:10.5px -apple-system,sans-serif}
+.lab figcaption{margin-top:12px}
+.ticks{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:22px;color:var(--muted);font-size:15px;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.learned{margin-top:16px}
+.phase{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--line-soft)}
+.phase-head h3{margin:6px 0 8px}
+.phase-head p{font-size:15px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.proj{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
+.proj b{font-size:14.5px;letter-spacing:-.01em}
+.proj span{font-size:13.5px;color:var(--muted);line-height:1.45}
+.proj i{margin-top:auto;padding-top:6px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+@media(max-width:980px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.phase{grid-template-columns:1fr;gap:16px}}
+@media(max-width:520px){.proj-grid{grid-template-columns:1fr}}
+.motion-off .proj:hover{transform:none}
